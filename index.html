@@ -7188,6 +7188,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "masu"
    ]
   },
   {
@@ -7282,6 +7285,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "masu"
    ]
   },
   {
@@ -7376,6 +7382,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "masu"
    ]
   },
   {
@@ -7495,6 +7504,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "teiru"
    ]
   },
   {
@@ -7589,6 +7601,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "tai"
    ]
   },
   {
@@ -7673,6 +7688,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "kudasai"
    ]
   },
   {
@@ -7975,6 +7993,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "fin"
    ]
   },
   {
@@ -8348,6 +8369,9 @@ const DATA = {
       ]
      ]
     }
+   ],
+   "gp": [
+    "kara"
    ]
   },
   {
@@ -16216,6 +16240,13 @@ function mangaGrammar(sel) {
   return [...agg.values()].sort((a, b) => b.n - a.n);
 }
 const gpKey = id => 'gp:' + id;
+// Une forme compte comme vue / maîtrisée si tu l'as travaillée dans tes bulles OU dans la leçon N5 / N4 qui l'enseigne
+// (leçon = toutes ses questions au même niveau au moins).
+function gpMastery(id) {
+  let m = mastery(gpKey(id));
+  DATA.grammar.forEach((L, li) => { if (!L.gp || !L.gp.includes(id)) return; const lv = Math.min(...lessonKeys(li).map(mastery)); if (lv > m) m = lv; });
+  return m;
+}
 const hlIn = (text, s, o) => { const i = !s ? -1 : o != null && text.substr(o, s.length) === s ? o : text.indexOf(s); return i < 0 ? esc(text) : esc(text.slice(0, i)) + `<span class="hl">${esc(s)}</span>` + esc(text.slice(i + s.length)); };
 // toutes les bulles où chaque forme apparaît (b.g), pour choisir la plus facile à comprendre
 function gramCandidates(sel) {
@@ -16345,7 +16376,7 @@ function mgramHelp(v, p, bi, b, hs, ho) {
 }
 function openGramList(focus) {
   const sel = S.phrases.vol, list = mangaGrammar(sel), shown = new Set(list.map(a => a.g.id));
-  const st = id => { const m = mastery(gpKey(id)); return m === 3 ? '<span class="state done">maîtrisée</span>' : m >= 0 ? '<span class="state learn">en cours</span>' : ''; };
+  const st = id => { const m = gpMastery(id); return m === 3 ? '<span class="state done">maîtrisée</span>' : m >= 0 ? '<span class="state learn">en cours</span>' : ''; };
   const card = (g, a) => `<details class="gp-card" id="gp-${g.id}"${focus === g.id ? ' open' : ''}><summary><span class="jp gp-jp">${esc(g.jp)}</span><span class="gp-fr">${esc(g.fr)}</span>${a ? `<span class="gp-n">×${a.n}</span>` : ''}<span class="badge">${esc(g.lvl)}</span>${st(g.id)}</summary>
     <div class="gp-body">${esc(g.expl)}<div class="gp-ex"><span class="jp">${esc(g.ex[0])}</span><br>${esc(g.ex[1])}</div>
     ${a ? `<div class="t">Dans tes bulles</div>${a.ex.slice(0, 4).map(x => { const b = x.v.pages[x.p] && x.v.pages[x.p].blocks[x.b]; return b ? `<div class="gp-bub"><span class="jp kh">${hlIn(blockText(b), x.s, x.o)}</span> <small>${esc(x.v.title)} · p.${x.p + 1}</small></div>` : ''; }).join('')}` : ''}</div></details>`;
@@ -16830,7 +16861,7 @@ function renderVolume(v) {
     <div class="coverage"><div class="cov-top"><b>${s.cov} %</b> des mots de ce tome connus${s.to90 ? ` · encore <b>${s.to90}</b> mots pour 90 %` : ' · objectif 90 % atteint 🎉'}</div>
       <div class="minibar"><div style="width:${s.cov}%"></div></div>
       ${(() => { const r = readStats(v.id); return r.pages ? `<div class="cov-top gram-cov">📖 Lecture : <b>${r.pages} / ${v.pages.length}</b> pages lues · <b>${fmt1(r.mpp)}</b> mot${r.mpp >= 2 ? 's' : ''} touché${r.mpp >= 2 ? 's' : ''} par page</div>` : ''; })()}
-      ${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); if (!gs.length) return ''; const ok = gs.filter(id => mastery(gpKey(id)) === 3).length, seen = gs.filter(id => mastery(gpKey(id)) >= 0).length, pc = Math.round(ok / gs.length * 100);
+      ${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); if (!gs.length) return ''; const ok = gs.filter(id => gpMastery(id) === 3).length, seen = gs.filter(id => gpMastery(id) >= 0).length, pc = Math.round(ok / gs.length * 100);
         return `<div class="cov-top gram-cov">📗 Grammaire du tome : <b>${ok} / ${gs.length}</b> formes maîtrisées${seen > ok ? ` · ${seen - ok} en cours` : ''} <button class="small-btn" id="volGram">voir</button></div><div class="minibar gram"><div style="width:${pc}%"></div></div>`; })()}</div>
     <div class="row">${chip('📋 Mots', M.view === 'words', 'm:words')}${chip('🃏 Réviser', M.view === 'review', 'm:review')}${chip('📖 Lire', M.view === 'read', 'm:read')}</div>
     <div id="mBody"></div>
@@ -17552,7 +17583,7 @@ function openProgress() {
     <div class="legend"><span><i style="background:var(--surface);border:1px solid var(--border)"></i>Jamais vu</span><span><i style="background:var(--red)"></i>À revoir</span><span><i style="background:var(--gold)"></i>En cours</span><span><i style="background:var(--cyan)"></i>Bon</span><span><i style="background:var(--green)"></i>Maîtrisé</span></div>`;
   if (LIB.length) {
     h += `<div class="sec-title">漫画 Mes mangas</div>`;
-    LIB.forEach(v => { const s = volStats(v); h += `<div class="vol"><div class="vol-info"><div class="vol-title">${esc(v.title)}</div><div class="vol-stats">${s.cov} % des mots du tome connus · ${s.to90 ? `encore <b>${s.to90}</b> mots pour lire à 90 %` : 'prêt à lire 🎉'} · ${s.learn} en révision${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); return gs.length ? ` · 📗 grammaire ${gs.filter(id => mastery(gpKey(id)) === 3).length}/${gs.length}` : ''; })()}</div><div class="minibar"><div style="width:${s.cov}%"></div></div></div></div>`; });
+    LIB.forEach(v => { const s = volStats(v); h += `<div class="vol"><div class="vol-info"><div class="vol-title">${esc(v.title)}</div><div class="vol-stats">${s.cov} % des mots du tome connus · ${s.to90 ? `encore <b>${s.to90}</b> mots pour lire à 90 %` : 'prêt à lire 🎉'} · ${s.learn} en révision${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); return gs.length ? ` · 📗 grammaire ${gs.filter(id => gpMastery(id) === 3).length}/${gs.length}${(() => { const c = gs.filter(id => { const m = gpMastery(id); return m >= 0 && m < 3; }).length; return c ? ` (+${c} en cours)` : ''; })()}` : ''; })()}</div><div class="minibar"><div style="width:${s.cov}%"></div></div></div></div>`; });
     const rd = LIB.map(v => ({ v, r: readStats(v.id) })).filter(x => x.r.pages >= 3).sort((a, b) => a.v.date - b.v.date);
     if (rd.length) h += `<div class="sec-title">📖 Ta lecture</div><div class="tip">Mots touchés par page : plus c'est bas, plus tu lis sans aide.${rd.map(x => `<div class="read-row"><span>${esc(x.v.title)}</span><span>${x.r.pages} p. · <b>${fmt1(x.r.mpp)}</b> / page</span></div>`).join('')}${rd.length > 1 ? `<div class="read-trend">${rd.map(x => fmt1(x.r.mpp)).join(' → ')}</div>` : ''}</div>`;
     const nb = bubbleList().length; if (nb) h += `<div class="tip">💬 ${nb} bulle${nb > 1 ? 's' : ''} en révision (onglet 文 Phrases → 💬 Mes bulles).</div>`;
