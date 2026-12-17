@@ -1,5 +1,5 @@
 // Service worker du quiz 日本語 : fonctionne hors ligne une fois ouvert une première fois.
-const VERSION = 'nihongo-v1';
+const VERSION = 'nihongo-v2';
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -19,7 +19,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (new URL(url).origin === self.location.origin) {   // le quiz : version en ligne d'abord, cache si hors ligne
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); return r; })
+    // no-cache : on redemande toujours à GitHub si le fichier a changé (sinon le navigateur peut garder l'ancienne version ~10 min)
+    e.respondWith(fetch(url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); } return r; })
       .catch(() => caches.match(req).then(r => r || caches.match('./index.html'))));
   }
 });
