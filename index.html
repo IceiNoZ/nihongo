@@ -85,6 +85,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 @keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
 .prompt .blank{color:var(--accent);border-bottom:2px solid var(--accent);padding:0 .3rem}
 .prompt .hl{color:var(--accent)}
+.prompt .ghint{display:block;font-family:var(--sans);font-size:.5em;color:var(--muted);line-height:1.4;margin-top:.15rem}
 .context{font-family:var(--jp);font-size:.95rem;color:var(--muted);line-height:1.8;margin:-.1rem 0 .6rem}
 .context .hl{color:var(--text);border-bottom:1px dashed var(--accent)}
 .hint{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
@@ -371,6 +372,8 @@ body.rfull .sheet{z-index:60}
 .wp-btns{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.4rem}
 .toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,150%);z-index:80;background:var(--card);border:1px solid var(--green);border-radius:12px;padding:.55rem .7rem;display:flex;gap:.7rem;align-items:center;font-family:var(--sans);font-size:.82rem;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 2rem)}
 .toast.show{transform:translate(-50%,0)}
+.toast:not(.show){visibility:hidden;transition:transform .25s,visibility 0s .25s}
+body.v2 .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
 .prepbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:.45rem .6rem;margin-bottom:.6rem;font-size:.78rem;font-family:var(--sans)}
 .gram{margin:.6rem 0 .2rem;font-family:var(--sans);font-size:.8rem}
 .gram-t{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
@@ -394,6 +397,332 @@ body.rfull .sheet{z-index:60}
 ruby rt.ro{font-family:var(--mono);font-size:.42em;letter-spacing:0}
 .sh-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 .3rem}
 @media (max-width:420px){.tab{font-size:.5rem}.tab b{font-size:.95rem}.opt{font-size:.85rem}}
+
+
+/* ═════════════ VERSION ÉPURÉE (v2.html) : même style, plus net ═════════════ */
+body.clean .brand h1{white-space:nowrap;font-size:clamp(1.6rem,7vw,2.1rem)}
+body.clean .tab{font-size:.62rem;letter-spacing:.08em;padding:.5rem .2rem}
+body.clean .tab b{font-size:1.12rem}
+body.clean .row{gap:.45rem;margin-bottom:.75rem}
+body.clean .row-label{font-size:.6rem;letter-spacing:.18em;margin-top:.2rem}
+body.clean .chip{font-size:.66rem;letter-spacing:.02em;padding:.42rem .75rem}
+body.clean .icon-btn{white-space:nowrap}
+body.clean .setbar{font-size:.72rem;padding:.65rem .85rem}
+body.clean .q-meta{font-size:.6rem;letter-spacing:.2em}
+body.clean .q-label{font-size:.68rem;letter-spacing:.12em}
+body.clean .score-label{font-size:.58rem}
+body.clean .badge,body.clean .state{font-size:.6rem}
+body.clean .small-btn{font-size:.7rem;padding:.38rem .7rem;letter-spacing:.02em}
+body.clean .sec-title{font-size:.64rem;letter-spacing:.22em;margin:1.2rem 0 .55rem}
+body.clean .stat span,body.clean .legend{font-size:.6rem}
+body.clean .vol-stats{font-family:var(--sans);font-size:.78rem;letter-spacing:0;line-height:1.45}
+body.clean .wn,body.clean .word-count{font-size:.68rem}
+body.clean .tip{font-size:.82rem;background:transparent;border:0;border-left:2px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:0;padding:.1rem 0 .1rem .8rem}
+body.clean .opt small{font-size:.72rem}
+body.clean .reveal-sub{font-size:.8rem}
+body.clean .lesson-day{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+body.clean .card::before{height:1.5px;opacity:.8}
+/* émojis : en noir et blanc, plus petits — ils restent là mais ne crient plus */
+body.clean .emo{display:inline-block;filter:grayscale(1) brightness(1.45);opacity:.72;font-size:.9em;margin-right:.1em}
+body.clean .chip.active .emo,body.clean .btn:hover .emo{filter:grayscale(1) brightness(.35);opacity:.9}
+/* bibliothèque : la zone d'import se fait discrète quand tu as déjà des tomes */
+body.clean .drop.compact{padding:.75rem 1rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+body.clean .drop.compact .big{font-size:1.3rem}
+body.clean .drop.compact h3{font-size:1.15rem;margin:0}
+body.clean .drop.compact p{display:none}
+body.clean .dict-fold>summary{cursor:pointer;color:var(--muted);font-size:.78rem;padding:.2rem 0 .5rem;font-family:var(--sans)}
+/* ═════════════ V2 : refonte graphique (activée seulement dans v2.html) ═════════════ */
+.bnav{display:none}
+body.v2{--bg:#0b0b14;--surface:#151524;--card:#181829;--border:#2b2b46;--text:#f1f1fa;--muted:#a4a4c4;--mono:var(--sans);--display:var(--sans);font-family:var(--sans);font-size:16px}
+body.v2::before{display:none}
+body.v2[data-view="home"]{--accent:#ffd166;--glow:rgba(255,209,102,.22)}
+body.v2[data-view="hub"]{--accent:#54a0ff;--glow:rgba(84,160,255,.22)}
+body.v2 .app{padding:max(.8rem,env(safe-area-inset-top)) 1rem calc(88px + env(safe-area-inset-bottom))}
+body.v2 .header{margin-bottom:.9rem}
+body.v2 .brand h1{font-size:1.45rem;font-weight:800;letter-spacing:-.01em}
+body.v2 .brand h1 span{font-size:.75em;font-weight:700;color:var(--muted)}
+body.v2 #btnProgress{display:none}
+body.v2 .icon-btn{border-radius:12px;padding:.55rem .7rem}
+body.v2 .icon-btn.daily{background:color-mix(in srgb,#ffd166 16%,transparent);border-color:#ffd16699;color:#ffd166;font-weight:800}
+/* onglets du bas */
+body.v2 .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:42;background:rgba(12,12,22,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:.35rem max(.4rem,env(safe-area-inset-left)) calc(.35rem + env(safe-area-inset-bottom))}
+body.v2 .bnav button{background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.35rem 0;font-size:.72rem;font-weight:600;position:relative;min-height:52px;justify-content:center}
+body.v2 .bnav button b{font-family:var(--jp);font-size:1.2rem;line-height:1.1}
+body.v2 .bnav button.on{color:var(--accent)}
+body.v2 .bnav button.on::before{content:'';position:absolute;top:-.36rem;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+body.v2 .bnav .nb{position:absolute;top:.1rem;left:calc(50% + .55rem);background:#ffd166;color:#14110a;font-size:.62rem;font-weight:800;border-radius:99px;padding:.05rem .35rem}
+body.v2.rfull .bnav{display:none}
+/* les modes d'apprentissage : sélecteur en haut seulement dans « Apprendre » */
+body.v2 .tabs{display:none}
+body.v2[data-view="learn"] .tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+body.v2 .tab[data-tab="manga"]{display:none}
+body.v2 .tab{font-size:.72rem;letter-spacing:.02em;text-transform:none;padding:.5rem .2rem;border-radius:10px}
+body.v2 .tab b{font-size:1.15rem}
+body.v2 .tabs{border-radius:14px;padding:.3rem}
+/* texte plus lisible */
+body.v2 .chip{font-size:.82rem;letter-spacing:0;padding:.5rem .95rem}
+body.v2 .row-label,body.v2 .sec-title{font-size:.74rem;letter-spacing:.1em}
+body.v2 .sec-title{color:#c4c4dc;font-weight:700;margin:1.3rem 0 .6rem}
+body.v2 .q-meta{font-size:.68rem;letter-spacing:.12em}
+body.v2 .q-label{font-size:.82rem;letter-spacing:.02em;text-transform:none}
+body.v2 .score-label{font-size:.64rem;letter-spacing:.08em}
+body.v2 .badge,body.v2 .state{font-size:.66rem;letter-spacing:.04em}
+body.v2 .vol-stats{font-size:.8rem;line-height:1.45;letter-spacing:0}
+body.v2 .small-btn{font-size:.78rem;letter-spacing:0;padding:.42rem .7rem;border-radius:9px}
+body.v2 .stat span,body.v2 .legend,body.v2 .wn,body.v2 .word-count,body.v2 .gram-t,body.v2 .gp-body .t{font-size:.72rem;letter-spacing:.04em}
+body.v2 .line .pg,body.v2 .pgn{font-size:.7rem}
+body.v2 .reveal-sub{font-size:.85rem;letter-spacing:0}
+body.v2 .opt{letter-spacing:0;border-radius:12px;min-height:3.3rem;font-size:1rem}
+body.v2 .btn{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:.02em;border-radius:12px;padding:.85rem 1.1rem}
+body.v2 .explain .t{font-family:var(--sans);font-weight:800;letter-spacing:0}
+body.v2 .card{border-radius:18px;padding:1.3rem 1.1rem}
+body.v2 .card::before{opacity:.55}
+body.v2 .tip{font-size:.88rem;line-height:1.55}
+body.v2 .overlay{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body.v2 .reader-nav.bottom{bottom:calc(64px + env(safe-area-inset-bottom))}
+/* bibliothèque en couvertures */
+body.v2 #libList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+body.v2 #libList .vol{flex-direction:column;align-items:stretch;gap:.5rem;padding:.6rem;margin:0;border-radius:14px}
+body.v2 #libList .cover{width:100%;height:auto;aspect-ratio:.7;border-radius:10px;font-size:2rem}
+body.v2 #libList .vol-title{white-space:normal;font-size:.9rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+body.v2 #libList .vol .small-btn{width:100%}
+body.v2 #libList .vol .small-btn.ko{width:auto;align-self:flex-end;border:0;padding:.2rem .4rem;opacity:.6}
+body.v2 .lib-add{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:.4rem .9rem;margin-top:1rem}
+body.v2 .lib-add>summary{cursor:pointer;font-weight:700;padding:.5rem 0;color:#c4c4dc}
+/* écrans Aujourd'hui / Apprendre */
+.h-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.1rem;margin-bottom:.9rem}
+.h-card.main{border-color:#ffd16680;background:linear-gradient(180deg,color-mix(in srgb,#ffd166 7%,var(--card)),var(--card))}
+.h-eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.h-title{font-size:1.25rem;font-weight:800;margin:.15rem 0 .7rem}
+.h-date{display:flex;justify-content:space-between;align-items:flex-end;margin:.2rem 0 1rem}
+.h-date h2{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.h-streak{background:color-mix(in srgb,#ffd166 14%,transparent);border:1px solid #ffd16666;color:#ffd166;border-radius:99px;padding:.35rem .8rem;font-weight:800;font-size:.9rem;white-space:nowrap}
+.h-rows{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.h-row{display:flex;align-items:center;gap:.75rem}
+.h-ic{width:2.4rem;height:2.4rem;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex-shrink:0;font-family:var(--jp)}
+.h-row div{display:flex;flex-direction:column;min-width:0}
+.h-row b{font-size:.98rem}.h-row small{color:var(--muted);font-size:.82rem;line-height:1.35}
+.h-go{width:100%;border:0;border-radius:14px;background:#ffd166;color:#17130a;font-weight:800;font-size:1.05rem;padding:.95rem;cursor:pointer}
+.h-go.alt{background:var(--accent);color:#0b0b14}
+.h-go.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.h-cont{display:flex;gap:.9rem;align-items:center;cursor:pointer}
+.h-cover{width:64px;height:92px;border-radius:9px;background:var(--surface) center/cover;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--jp);color:var(--muted)}
+.h-bar{height:7px;border-radius:99px;background:var(--border);overflow:hidden;margin:.45rem 0}
+.h-bar>div{height:100%;background:var(--green);border-radius:99px}
+.h-bubs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.h-bub{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.8rem;text-align:left;color:var(--text);cursor:pointer}
+.h-bub .jp{font-family:var(--jp);font-size:1.05rem;line-height:1.5;display:block}
+.h-bub small{color:var(--muted);font-size:.75rem}
+.h-sel{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:.55rem .6rem;font-size:.9rem;margin-top:.5rem}
+.l-sec{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#c4c4dc;font-weight:700;margin:1.1rem 0 .55rem}
+.l-card{display:flex;align-items:center;gap:.85rem;width:100%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:.8rem .9rem;margin-bottom:.55rem;text-align:left;color:var(--text);cursor:pointer}
+.l-card:hover{border-color:var(--accent)}
+.l-card .h-ic{width:2.8rem;height:2.8rem;font-size:1.05rem}
+.l-card div{flex:1;display:flex;flex-direction:column;min-width:0}
+.l-card b{font-size:1rem}.l-card small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.l-card em{font-style:normal;font-weight:800;font-size:.9rem}
+.me-set{background:var(--card);border:1px solid var(--border);border-radius:16px;margin:.4rem 0 1rem;overflow:hidden}
+.me-row{display:flex;align-items:center;gap:.7rem;padding:.8rem .9rem;border-bottom:1px solid var(--border);font-size:.95rem}
+.me-row:last-child{border-bottom:0}
+.me-row span{flex:1}
+.me-row .chip{padding:.35rem .7rem}
+.speed{font-weight:800;color:var(--green)}
+.wctx{color:var(--text)}.wctx b{color:#e056fd;font-weight:700}.wctx small{color:var(--muted)}
+/* ═════════════ V2 · NÉON APPLI : l'identité néon du site + une vraie navigation d'appli ═════════════ */
+body.v2{--bg:#07070f;--surface:#0f0f1a;--card:#12121e;--border:#23233a;--line:#1a1a2c;--text:#eeeef8;--muted:#8b8bb0;--dim:#5d5d82;
+  --mono:'Space Mono',ui-monospace,monospace;--display:'Bebas Neue',var(--sans);--umono:var(--mono);background:var(--bg)}
+body.v2::before{display:block}
+body.v2[data-view="home"]{--accent:#8a4fff;--glow:rgba(138,79,255,.32)}
+body.v2[data-view="manga"]{--accent:#e056fd;--glow:rgba(224,86,253,.3)}
+body.v2[data-view="hub"]{--accent:#00c8ff;--glow:rgba(0,200,255,.28)}
+body.v2[data-view="me"]{--accent:#06d6a0;--glow:rgba(6,214,160,.28)}
+body.v2[data-view="daily"]{--accent:#8a4fff;--glow:rgba(138,79,255,.32)}
+body.v2 #mangaBg{opacity:.3}
+body.v2 .header{display:none}
+body.v2 .app{padding-top:max(1.5rem,calc(env(safe-area-inset-top) + .8rem))}
+/* ── barre du bas ── */
+body.v2 .bnav{background:rgba(7,7,15,.9);border-top:1px solid var(--line);padding-top:.25rem}
+body.v2 .bnav button{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;gap:.28rem;color:var(--dim)}
+body.v2 .bnav svg{width:23px;height:23px;transition:filter .2s}
+body.v2 .bnav button.on{font-weight:700}
+body.v2 .bnav button.on svg{filter:drop-shadow(0 0 6px currentColor)}
+body.v2 .bnav button.on::before{content:'';display:block;position:absolute;top:-.26rem;left:32%;right:32%;height:2px;border-radius:0 0 2px 2px;background:currentColor;box-shadow:0 0 10px currentColor}
+body.v2 .bnav [data-nav=home].on{color:#8a4fff}body.v2 .bnav [data-nav=manga].on{color:#e056fd}body.v2 .bnav [data-nav=learn].on{color:#00c8ff}body.v2 .bnav [data-nav=me].on{color:#06d6a0}
+body.v2 .bnav .nb{background:#8a4fff;color:#fff;font-family:var(--sans);letter-spacing:0;top:.05rem;left:calc(50% + .4rem);box-shadow:0 0 8px rgba(138,79,255,.7)}
+body.v2[data-sync="err"] .bnav [data-nav=me]::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:8px;height:8px;border-radius:50%;background:#ff3c6e;box-shadow:0 0 8px #ff3c6e}
+body.v2[data-sync="busy"] .bnav [data-nav=me]::after{content:'';position:absolute;top:.35rem;left:calc(50% + .55rem);width:7px;height:7px;border-radius:50%;background:#00c8ff;animation:pulse 1s infinite alternate}
+/* ── titres d'écran ── */
+body.v2 .h-date{align-items:flex-end;margin:.1rem 0 1rem;gap:.8rem}
+body.v2 .h-date h2{font-family:var(--display);font-weight:400;font-size:2.7rem;letter-spacing:.04em;line-height:.95;text-transform:uppercase}
+body.v2 .h-eyebrow{font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+body.v2 .h-date .h-eyebrow{color:var(--accent);text-shadow:0 0 12px var(--glow);margin-bottom:.25rem}
+body.v2 .h-sub{color:var(--muted);font-size:.86rem;line-height:1.45;margin:-.4rem 0 .3rem}
+body.v2 .h-streak{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;background:rgba(138,79,255,.1);border-color:rgba(138,79,255,.5);color:#b392ff;padding:.4rem .7rem;box-shadow:0 0 14px -4px rgba(138,79,255,.65)}
+body.v2 .h-btns{display:flex;gap:.5rem}
+.rbtn{width:42px;height:42px;flex-shrink:0;border-radius:12px;background:var(--surface,#0f0f1a);border:1px solid var(--border,#23233a);color:var(--text,#eee);font-size:1.2rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all .15s}
+.rbtn:hover{border-color:var(--accent);box-shadow:0 0 12px -2px var(--glow)}
+.rbtn.plus{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--accent);color:var(--accent);font-size:1.4rem;box-shadow:0 0 16px -4px var(--glow)}
+body.v2 .l-sec{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:1.35rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
+body.v2 .l-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+/* ── cartes (liseré néon en haut) ── */
+body.v2 .h-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.1rem;overflow:hidden}
+body.v2 .h-card::before{content:'';position:absolute;top:0;left:1.2rem;right:1.2rem;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+body.v2 .h-card.main{border-color:rgba(138,79,255,.6);box-shadow:0 0 0 1px rgba(138,79,255,.14),0 0 34px -10px rgba(138,79,255,.5);background:linear-gradient(180deg,rgba(138,79,255,.07),transparent 45%),var(--card)}
+body.v2 .h-card.main::before{opacity:1;height:2px;left:0;right:0;background:linear-gradient(90deg,#8a4fff,rgba(255,255,255,.45),#8a4fff)}
+body.v2 .h-card.h-plain{background:none;border:0;padding:0;box-shadow:none;overflow:visible}
+body.v2 .h-card.h-plain::before{display:none}
+.h-top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.85rem}
+body.v2 .h-top .h-title{font-family:var(--display);font-weight:400;font-size:1.55rem;letter-spacing:.06em;margin:0;line-height:1}
+.h-min{font-family:var(--mono,monospace);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.h-note{display:block;color:var(--muted);font-size:.8rem;line-height:1.45;margin:-.4rem 0 .7rem}
+body.v2 .h-ic{border-radius:10px;border:1px solid currentColor;box-shadow:inset 0 0 12px -6px currentColor}
+body.v2 .h-row b{font-size:.98rem}
+body.v2 .h-go{border-radius:12px;height:52px;padding:0 1rem;font-family:var(--display);font-weight:400;font-size:1.45rem;letter-spacing:.14em;background:#8a4fff;color:#fff;box-shadow:0 0 24px -4px rgba(138,79,255,.65);transition:all .15s}
+body.v2 .h-go:hover{box-shadow:0 0 32px -2px rgba(138,79,255,.85)}
+body.v2 .h-go.alt{background:transparent;color:var(--accent);border:1px solid var(--accent);height:46px;font-size:1.2rem;box-shadow:0 0 16px -6px var(--glow)}
+body.v2 .h-go.ghost{background:transparent;border:1px solid var(--border);color:var(--text);box-shadow:none}
+.h-chev,.l-chev{color:var(--dim,#5d5d82);font-size:1.5rem;line-height:1;margin-left:.2rem;font-family:var(--sans)}
+.h-sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 .6rem}
+.h-sec b{font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.06em}.h-sec small{color:var(--muted);font-size:.72rem;font-family:var(--mono)}
+body.v2 .h-bub{background:var(--card);border-color:var(--border);border-radius:14px;padding:.9rem;transition:all .15s}
+body.v2 .h-bub:hover{border-color:var(--accent);box-shadow:0 0 16px -6px var(--glow)}
+body.v2 .h-sel{background:var(--surface);border-color:var(--border);border-radius:10px;padding:.6rem .7rem;margin-top:.7rem;font-family:var(--sans)}
+body.v2 .h-bar{height:4px;background:var(--line)}
+body.v2 .h-bar>div{box-shadow:0 0 8px currentColor;color:var(--green)}
+body.v2 .h-cover{border-radius:10px}
+/* ── Apprendre ── */
+body.v2 .l-card{position:relative;background:var(--card);border-color:var(--border);border-radius:16px;padding:.85rem .95rem;margin-bottom:.55rem;transition:all .15s}
+body.v2 .l-card:hover{border-color:var(--accent);box-shadow:0 0 18px -8px var(--glow)}
+body.v2 .l-card .h-ic{width:2.8rem;height:2.8rem;border-radius:12px}
+body.v2 .l-card b{font-size:1rem}
+body.v2 .l-card em{font-family:var(--mono);font-size:.78rem;text-shadow:0 0 10px currentColor}
+.l-prog{display:flex;align-items:center;gap:.6rem;margin-top:.4rem}
+.l-prog i{flex:1;height:4px;border-radius:99px;background:var(--line,#1a1a2c);overflow:hidden;display:block}
+.l-prog u{display:block;height:100%;border-radius:99px;text-decoration:none;box-shadow:0 0 8px currentColor}
+.l-prog small{white-space:nowrap;font-family:var(--mono,monospace);font-size:.72rem!important}
+/* ── un quiz : titre, réglages résumés, feuille qui monte du bas ── */
+body.v2[data-view="learn"] .tabs{display:none}
+body.v2 .q-head{margin-bottom:.8rem;align-items:center}
+body.v2 .q-head h2{font-size:2.2rem}
+body.v2 .q-head .rbtn{font-size:1.5rem;font-family:var(--sans)}
+body.v2 .setbar{background:var(--surface);border-color:var(--border);border-radius:12px;padding:.7rem .85rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--text);margin-bottom:.75rem;transition:all .15s}
+body.v2 .setbar:hover{border-color:var(--accent)}
+body.v2 .setbar .car{transform:none!important;font-size:.68rem;font-weight:700;color:var(--accent);white-space:nowrap;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 10px var(--glow)}
+.qs-bg{position:fixed;inset:0;background:rgba(3,3,8,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:60;animation:fadeIn .2s}
+body.v2 .setpanel.qsheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;overflow-y:auto;margin:0 auto;max-width:640px;background:#0c0c17;border:1px solid var(--border);border-bottom:0;border-top-color:var(--accent);border-radius:22px 22px 0 0;padding:.55rem 1.1rem calc(1rem + env(safe-area-inset-bottom));animation:sheetUp .25s ease-out;box-shadow:0 -10px 40px -10px var(--glow)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.qs-grab{width:40px;height:4px;border-radius:99px;background:var(--border,#23233a);margin:0 auto .9rem}
+.qs-head{display:flex;align-items:center;gap:.8rem;margin-bottom:.3rem}
+.qs-head .h-ic{width:2.8rem;height:2.8rem;border-radius:12px;font-size:1rem;border:1px solid currentColor}
+.qs-head div{flex:1;display:flex;flex-direction:column;min-width:0}.qs-head b{font-family:var(--display);font-weight:400;font-size:1.7rem;letter-spacing:.05em;line-height:1}.qs-head small{color:var(--muted);font-size:.76rem;margin-top:.15rem}
+body.v2 .qsheet .row{justify-content:flex-start;gap:.45rem;margin-bottom:.35rem}
+body.v2 .qsheet .row[data-l]::before{content:attr(data-l);width:100%;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:.75rem 0 .1rem}
+body.v2 .qsheet .chip{font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;padding:.5rem .85rem;border-radius:99px;color:#b9b9d6;background:var(--surface);border-color:var(--border)}
+body.v2 .qsheet .chip.active{background:var(--accent);border-color:var(--accent);color:#07070f;font-weight:700;box-shadow:0 0 16px -4px var(--glow)}
+body.v2 .qsheet .divider{display:none}
+body.v2 .qsheet .tip{background:none;border:0;padding:.2rem 0;font-size:.84rem}
+body.v2 .game-grid{display:grid!important;grid-template-columns:1fr 1fr}
+body.v2 .qsheet .game-grid::before{grid-column:1/-1}
+body.v2 .qsheet .chip.game-c,body.v2 .qsheet .chip.smart-c{display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;padding:.7rem .85rem;border-radius:14px;font-weight:700;color:var(--text);font-size:.8rem}
+body.v2 .qsheet .chip.game-c.active,body.v2 .qsheet .chip.smart-c.active{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text);border-color:var(--accent)}
+body.v2 .qsheet .chip small{font-family:var(--sans);font-weight:400;font-size:.74rem;color:var(--muted);margin-top:.2rem;letter-spacing:0}
+body.v2 .qsheet .chip.game-c:last-child{grid-column:span 2}
+body.v2 .smart-row{display:block!important;margin-top:.6rem!important}
+body.v2 .qsheet .chip.smart-c{width:100%;position:relative;padding-right:3rem}
+.smart-c .ck{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid #3a3a5c}
+.smart-c.active .ck{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--glow)}
+.smart-c.active .ck::after{content:'';position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #07070f;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+body:has(.qsheet) .bnav{display:none}
+.qs-go{margin-top:1rem;background:var(--accent)!important;color:#07070f!important;position:sticky;bottom:0;box-shadow:0 0 24px -4px var(--glow),0 -14px 18px #0c0c17!important}
+/* ── la question : la carte néon d'origine ── */
+body.v2 .card{background:var(--card);border-color:var(--border);border-radius:18px;box-shadow:0 0 40px -18px var(--glow)}
+body.v2 .card::before{display:block;opacity:1}
+body.v2 .opt{background:var(--surface);border-color:var(--border);border-radius:12px}
+body.v2 .opt:hover:not(:disabled){border-color:var(--accent);box-shadow:0 0 14px -4px var(--glow)}
+body.v2 .score-bar{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.45rem .3rem;margin:.1rem 0 .7rem}
+body.v2 .score-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em}
+body.v2 .q-meta{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em}
+body.v2 .q-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+/* ── séance du jour ── */
+body.v2 .dailybar{background:none;border:0;padding:0;margin:0 0 .9rem;gap:.8rem;align-items:center}
+body.v2 .dailybar b{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:.05em;color:#b392ff;text-shadow:0 0 16px rgba(138,79,255,.6);line-height:1}
+body.v2 .dailybar span{font-family:var(--mono);font-size:.68rem;line-height:1.5;letter-spacing:.02em}
+body.v2 #dQuit{border-radius:12px;padding:.6rem .7rem;background:var(--surface);border-color:var(--border);color:var(--text);font-family:var(--mono);font-size:.72rem;white-space:nowrap}
+body.v2 .lesson-day{background:var(--card);border-color:rgba(84,160,255,.55);border-radius:16px;padding:.85rem 1rem;font-size:.92rem;box-shadow:0 0 24px -12px rgba(84,160,255,.6)}
+body.v2 .lesson-day summary b{color:#54a0ff}
+body.v2 .daily-more{background:var(--card);border-color:var(--border);border-radius:12px;padding:.6rem .9rem}
+/* ── bibliothèque ── */
+body.v2 #libList{grid-template-columns:1fr 1fr;gap:1rem .9rem}
+body.v2 #libList .vol{background:none;border:0;padding:0;gap:.45rem;position:relative}
+body.v2 #libList .cover{border-radius:12px;border-color:var(--border);font-size:2.2rem;transition:all .2s}
+body.v2 #libList .vol:hover .cover{border-color:#e056fd;box-shadow:0 0 22px -6px rgba(224,86,253,.6)}
+body.v2 #libList .vol-title{font-weight:700;font-size:.93rem;padding-right:1.6rem}
+.v-meta{display:flex;align-items:center;gap:.5rem}.v-meta .minibar{flex:1;margin:0}.v-meta span{font-family:var(--mono,monospace);font-size:.7rem;color:var(--muted)}
+body.v2 #libList .vol-stats{font-size:.74rem;color:var(--muted);margin-top:-.2rem;font-family:var(--sans);letter-spacing:0}
+body.v2 #libList .v-open{position:absolute!important;inset:0;width:100%!important;height:100%;opacity:0;z-index:1;border:0}
+body.v2 #libList .v-del{position:absolute!important;z-index:2;right:0;top:calc(100% - 4.1rem);border:0;background:none;opacity:.5;padding:.2rem .25rem;font-size:.85rem}
+body.v2 #libList .v-new{border:1px dashed color-mix(in srgb,#e056fd 45%,transparent);border-radius:12px;aspect-ratio:.7;background:color-mix(in srgb,#e056fd 4%,transparent);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;text-align:center;padding:.6rem;transition:all .2s}
+body.v2 #libList .v-new:hover{border-style:solid;box-shadow:0 0 22px -8px rgba(224,86,253,.6)}
+.v-new span{font-size:2rem;font-weight:300;color:#e056fd;text-shadow:0 0 12px rgba(224,86,253,.7)}.v-new b{color:var(--text);font-family:var(--display);font-weight:400;font-size:1.25rem;letter-spacing:.06em}.v-new small{font-size:.66rem;font-family:var(--mono)}
+body.v2 .lib-add{background:var(--card);border-color:var(--border);border-radius:16px;margin-top:1.4rem;padding:.4rem 1rem}
+body.v2 .lib-add>summary{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--muted)}
+body.v2 .drop{border-radius:14px}
+body.v2 .prepbar{border-radius:12px}
+/* ── un tome ── */
+.vt-top{display:flex;justify-content:space-between;margin-bottom:1rem}
+body.v2 .vt-top .rbtn:first-child{font-size:1.5rem;font-family:var(--sans)}
+.vt-hero{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem}
+.vt-cover{width:80px!important;height:114px!important;border-radius:10px!important;font-size:1.6rem;box-shadow:0 0 24px -8px rgba(224,86,253,.55)}
+.vt-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.15rem}
+.vt-info h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em;line-height:1.25;cursor:pointer;font-family:var(--jp),var(--sans)}
+.vt-info .vol-name{font-size:1rem;margin:0}
+.vt-cov{font-size:.9rem;color:var(--muted)}.vt-cov b{color:#06d6a0;font-family:var(--mono);text-shadow:0 0 10px rgba(6,214,160,.5)}
+.vt-info small{color:var(--muted);font-size:.78rem;line-height:1.45}
+.vt-info .h-bar{margin:.3rem 0 .2rem}
+.vt-info .small-btn{padding:.15rem .5rem;font-size:.7rem;margin-left:.2rem}
+.vt-info .gram-cov{margin-top:0;font-size:.78rem}
+body.v2 .vt-cta{display:flex;gap:.6rem;flex-wrap:nowrap;margin-bottom:.8rem}
+body.v2 .vt-cta .chip{height:50px;border-radius:12px;font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.08em;padding:0 1rem}
+body.v2 .vt-cta .vt-read{flex:1.6;background:#e056fd;border-color:#e056fd;color:#160619;box-shadow:0 0 24px -4px rgba(224,86,253,.6)}
+body.v2 .vt-cta .vt-rev{flex:1;background:transparent;border-color:#06d6a0;color:#06d6a0;box-shadow:0 0 16px -8px rgba(6,214,160,.6)}
+body.v2 .vt-cta .vt-rev.active{background:color-mix(in srgb,#06d6a0 14%,transparent)}
+body.v2 .row.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.25rem;margin-bottom:.9rem}
+body.v2 .row.seg .chip{border:1px solid transparent;background:none;border-radius:9px;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:.6rem .1rem;color:var(--muted)}
+body.v2 .row.seg .chip.active{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:var(--accent);color:var(--accent);text-shadow:0 0 10px var(--glow)}
+body.v2 #mBody>.row{gap:.35rem}
+body.v2 #mBody>.row .chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;padding:.42rem .65rem}
+body.v2 #mBody .tip{background:none;border:0;padding:0 .1rem;color:var(--muted);font-size:.84rem}
+body.v2 .wrow{background:var(--card);border-color:var(--border);border-radius:12px;margin-bottom:.4rem}
+body.v2 .wline{padding:.65rem .75rem}
+body.v2 .ib{width:2.2rem;height:2.2rem;border-radius:9px}
+body.v2 .ib.ok{border-color:rgba(6,214,160,.45);color:#06d6a0}
+body.v2 .ib.ok:hover{background:rgba(6,214,160,.12);box-shadow:0 0 10px -2px rgba(6,214,160,.6)}
+body.v2 .vol-actions{justify-content:flex-start;margin-top:.2rem}
+body.v2 .vol-actions .small-btn{font-family:var(--mono);border-radius:10px;padding:.5rem .75rem;font-size:.7rem}
+/* ── Moi ── */
+body.v2 #progressScreen>.app>.vol-head{display:none}
+body.v2 .stats{gap:.45rem}
+body.v2 .stat{background:var(--card);border-color:var(--border);border-radius:14px;padding:.8rem .55rem;text-align:left}
+body.v2 .stat b{font-size:1.9rem;font-weight:400;font-family:var(--display);letter-spacing:.04em;line-height:1;text-shadow:0 0 14px currentColor}
+body.v2 .stat span{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:.56rem;line-height:1.35;display:block;margin-top:.3rem}
+body.v2 #pDaily{background:#8a4fff;border:0;color:#fff;border-radius:12px;font-family:var(--display);font-weight:400;letter-spacing:.12em;font-size:1.35rem;box-shadow:0 0 24px -4px rgba(138,79,255,.65)}
+body.v2 .evo{background:var(--card);border-color:var(--border);border-radius:16px;padding:.9rem 1rem}
+body.v2 .me-set{background:var(--card);border-color:var(--border);border-radius:16px}
+body.v2 .me-row{gap:.75rem;padding:.85rem 1rem;border-color:var(--line)}
+body.v2 .me-row small{color:var(--muted);font-size:.76rem}
+.me-ic{width:20px;height:20px;flex-shrink:0;color:var(--accent);filter:drop-shadow(0 0 4px var(--glow))}
+.me-st.ok::before{content:'● ';color:#06d6a0}.me-st.err{color:#ff3c6e}
+body.v2 .me-wrap{flex-wrap:wrap;row-gap:.55rem}
+body.v2 .me-wrap span{flex:1 1 calc(100% - 40px)}
+body.v2 .me-wrap .chip:first-of-type{margin-left:calc(20px + .75rem)}
+body.v2 .me-row .chip{font-family:var(--mono);font-size:.74rem;padding:.4rem .8rem}
+body.v2 .me-row .small-btn{font-family:var(--mono);font-size:.7rem}
+body.v2 #progressScreen .sec-title{font-family:var(--mono);letter-spacing:.16em;color:var(--muted)}
+body.v2 #progressScreen .vol{background:var(--card);border-color:var(--border);border-radius:14px}
+body.v2 .overlay{background:var(--bg)}
+body.v2 #syncScreen,body.v2 #bgScreen,body.v2 #gpScreen{z-index:45}
+body.v2 .h-card .tip{background:none;border:0;padding:0;color:var(--muted)}
 </style>
 </head>
 <body data-tab="bases">
@@ -423,6 +752,12 @@ ruby rt.ro{font-family:var(--mono);font-size:.42em;letter-spacing:0}
   <div id="controls"></div>
   <main id="view"></main>
 </div>
+<nav class="bnav" id="bnav">
+  <button data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Aujourd'hui<span class="nb hidden" id="navN"></span></button>
+  <button data-nav="manga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19.5V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/></svg>Lire</button>
+  <button data-nav="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="13" height="13" rx="2.5"/><path d="M16 21H6a3 3 0 0 1-3-3V8"/></svg>Apprendre</button>
+  <button data-nav="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-3.8 3.9-6 8-6s7.4 2.2 8 6"/></svg>Moi</button>
+</nav>
 
 <div id="rfullHost"></div>
 <div class="wpop" id="wPop"></div>
@@ -453,6 +788,8 @@ ruby rt.ro{font-family:var(--mono);font-size:.42em;letter-spacing:0}
 
 <script>
 // ═════════════ DONNÉES ═════════════
+const V2 = true;   // vrai dans v2.html : style appli, 4 onglets en bas
+const CLEAN = /*__CLEAN__*/false;   // vrai dans v2.html : version épurée du même site   // vrai seulement dans v2.html (nouvelle interface, mêmes données)
 const DATA = {
  "kata": [
   {
@@ -14962,6 +15299,7 @@ function updateDueBadge() {
   const { due, fresh, lesson, lot } = dailyKeys(), n = due.length + fresh.length + lesson.length + lot.length;
   b.classList.add('hidden');
   if (d) { $('dailyN').textContent = n > 99 ? '99+' : n; d.classList.toggle('hidden', !n); }
+  const nb = $('navN'); if (nb) { nb.textContent = n > 99 ? '99+' : n; nb.classList.toggle('hidden', !n); }
 }
 setInterval(() => { try { if (!DAILY) updateDueBadge(); } catch (e) { } }, 60e3);
 function isDue(k) { const e = SRS[k]; return dueNow(e, Date.now()) && (e.c + e.w > 0); }
@@ -14978,6 +15316,10 @@ const S = Object.assign({
   game: 'normal', smart: true, audio: false, panel: false
 }, load('nihongo_settings', {}));
 const saveSettings = () => store('nihongo_settings', S);
+// v1 et v2 partagent les réglages : chacune ne garde que les écrans qu'elle connaît
+if (!['bases', 'kanji', 'mots', 'phrases', 'manga'].concat(V2 ? ['home', 'learn'] : []).includes(S.tab)) S.tab = V2 ? 'home' : 'bases';
+if (V2) { S.tab = 'home'; document.body.classList.add('v2'); }
+if (CLEAN) document.body.classList.add('clean');   // la v2 s'ouvre toujours sur « Aujourd'hui »
 
 // ═════════════ AUDIO ═════════════
 function speak(text) {
@@ -15056,9 +15398,9 @@ function getSource() {
     if (c.set === 'grammar') {
       const items = c.cat === 'all' ? DATA.grammarItems : DATA.grammarItems.filter(x => x.cat === c.cat);
       return { items, pool: items, name: 'Grammaire N5 · N4', make: it => ({
-        key: it.key, prompt: esc(it.sentence).replace('___', '<span class="blank">＿＿</span>'), html: true, pClass: 'md', label: 'Complète la phrase',
+        key: it.key, prompt: esc(it.sentence).replace('___', '<span class="blank">＿＿</span>').replace(/（(.*?)）/, '<span class="ghint">($1)</span>'), html: true, pClass: 'md', label: 'Complète la phrase',
         options: shuffle(it.choices.map(o => ({ t: o, ok: o === it.answer }))), optClass: 'jp',
-        filled: esc(it.sentence).replace('___', `<span class="hl">${esc(it.answer)}</span>`),
+        filled: esc(it.sentence).replace('___', `<span class="hl">${esc(it.answer)}</span>`).replace(/（(.*?)）/, '<span class="ghint">($1)</span>'),
         explainHTML: `<span class="t">${esc(it.point)}</span>${esc(it.lessonExpl)}<br><br>💡 ${esc(it.explain)}`,
         context: S.phrases.help === 'off' || !it.fr ? '' : `<div class="gr-help"><div class="gr-fr">« ${esc(it.fr)} »</div><div class="gr-ro">${esc(it.level === 'N4' && it.rt ? romajiLine({ t: it.rt }) : it.sentence.split('（')[0].replace(/_+/g, ' ___ ').replace(/[、，]/g, '、 ').split(/\s+/).filter(Boolean).map(x => x === '___' ? x : x === 'は' ? 'wa' : x === 'へ' ? 'e' : romajiOf(kataToHira(x)) + (/、$/.test(x) ? ',' : '')).join(' '))}</div><div class="gr-lex">${esc(it.lex)}</div></div>`,
         reveal: { main: it.answer, sub: it.point } }) };
@@ -15282,69 +15624,87 @@ document.addEventListener('keydown', e => {
 function chip(label, active, onclick, cls = '') { return `<button class="chip ${cls} ${active ? 'active' : ''}" data-act="${onclick}">${label}</button>`; }
 function gameRow() {
   const g = [['normal', '🎯 Normal'], ['flash', '🃏 Cartes'], ['chrono', '⏱ Chrono'], ['survie', '💀 Survie'], ['libre', '∞ Libre']];
+  if (V2) { const D = { normal: TOTAL + ' questions à choix', flash: 'retourner : je savais / pas', chrono: CHRONO_S + ' s par question', survie: '3 erreurs et c\'est fini', libre: 'sans fin, à ton rythme' };
+    return `<div data-l="Façon de jouer" class="row game-grid">${g.map(([k, l]) => chip(`${l}<small>${D[k]}</small>`, S.game === k, `game:${k}`, 'sub game-c')).join('')}</div><div class="row smart-row">${chip('🧠 Révision intelligente<small>d\'abord ce qui est à revoir</small><i class="ck"></i>', S.smart, 'smart', 'sub smart-c')}</div>`; }
   return `<div class="row">${g.map(([k, l]) => chip(l, S.game === k, `game:${k}`, 'sub')).join('')}${chip('🧠 Révision intelligente', S.smart, 'smart', 'sub')}</div>`;
 }
 function renderControls() {
   const t = S.tab; let h = '';
   if (t === 'bases') {
     const c = S.bases, L = c.set === 'kata' ? 'カ' : 'ひ';
-    h += `<div class="row">${chip('<span class="jp">カタカナ</span> Katakana', c.set === 'kata', 'bases.set:kata')}${chip('<span class="jp">ひらがな</span> Hiragana', c.set === 'hira', 'bases.set:hira')}</div>`;
-    h += `<div class="row">${[['all', 'Tous'], ['base', 'De base'], ['dakuten', 'Accents ゛゜'], ['yoon', 'Combinaisons']].map(([k, l]) => chip(l, c.group === k, `bases.group:${k}`, 'sub')).join('')}</div>`;
-    h += `<div class="row">${[['toRomaji', `${L} → romaji`], ['toKana', `romaji → ${L}`], ['type', '✍ Taper']].map(([k, l]) => chip(l, c.dir === k, `bases.dir:${k}`, 'sub')).join('')}</div>`;
+    h += `<div data-l="Alphabet" class="row">${chip('<span class="jp">カタカナ</span> Katakana', c.set === 'kata', 'bases.set:kata')}${chip('<span class="jp">ひらがな</span> Hiragana', c.set === 'hira', 'bases.set:hira')}</div>`;
+    h += `<div data-l="Caractères" class="row">${[['all', 'Tous'], ['base', 'De base'], ['dakuten', 'Accents ゛゜'], ['yoon', 'Combinaisons']].map(([k, l]) => chip(l, c.group === k, `bases.group:${k}`, 'sub')).join('')}</div>`;
+    h += `<div data-l="Sens" class="row">${[['toRomaji', `${L} → romaji`], ['toKana', `romaji → ${L}`], ['type', '✍ Taper']].map(([k, l]) => chip(l, c.dir === k, `bases.dir:${k}`, 'sub')).join('')}</div>`;
   } else if (t === 'kanji') {
     const c = S.kanji;
-    h += `<div class="row">${chip('Kanji seuls', c.set === 'kanji', 'kanji.set:kanji')}${chip('Mots en kanji', c.set === 'words', 'kanji.set:words')}${chip('漫画 De mes mangas', c.set === 'manga', 'kanji.set:manga')}${chip('📖 Histoires', c.set === 'story', 'kanji.set:story')}</div>`;
+    h += `<div data-l="Quoi" class="row">${chip('Kanji seuls', c.set === 'kanji', 'kanji.set:kanji')}${chip('Mots en kanji', c.set === 'words', 'kanji.set:words')}${chip('漫画 De mes mangas', c.set === 'manga', 'kanji.set:manga')}${chip('📖 Histoires', c.set === 'story', 'kanji.set:story')}</div>`;
     if (c.set === 'manga' && LIB.length > 1) {
       const cur = kanjiVols(c.vol).length === 1 ? String(c.vol) : 'all', short = t => t.length > 22 ? t.slice(0, 21) + '…' : t;
-      h += `<div class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'kanji.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'kanji.vol:' + v.id)).join('')}</div>`;
+      h += `<div data-l="Quel tome" class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'kanji.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'kanji.vol:' + v.id)).join('')}</div>`;
     }
     if (c.set === 'manga') { const mk = mangaKanji(c.vol), one = LIB.length > 1 && kanjiVols(c.vol).length === 1; h += `<div class="tip" style="margin:.2rem 0 .5rem">${LIB.length ? `${one ? 'Ce tome contient' : 'Tes mangas contiennent'} <b>${mk.freq.size}</b> kanji différents, dont <b>${mk.inQuiz.length}</b> dans le quiz, classés du plus fréquent au plus rare.${mk.outside.length ? ` Hors quiz (pas de sens connu) : <span class="jp">${mk.outside.slice(0, 14).map(esc).join(' ')}</span>${KDIC.size ? '' : ' — importe un <b>dictionnaire de kanji</b> (KANJIDIC, dans 漫画 Manga → Dictionnaire) pour les ajouter au quiz'}.` : ''}` : 'Importe un manga dans 漫画 Manga pour voir ses kanji ici.'}</div>`; }
     const lv = c.set === 'words' ? [['all', 'Tous'], ['N5', 'N5'], ['N4', 'N4'], ['Manga', 'Manga']] : [['all', 'Tous'], ['N5', 'N5'], ['N4', 'N4'], ['+', 'Au-delà']];
     if (c.set === 'words' && c.lvl === '+') c.lvl = 'all'; if (c.set !== 'words' && c.lvl === 'Manga') c.lvl = 'all';
-    h += `<div class="row">${lv.map(([k, l]) => chip(l, c.lvl === k, `kanji.lvl:${k}`, 'sub')).join('')}</div>`;
-    if (c.set !== 'story') h += `<div class="row">${[['toFr', '漢 → sens'], ['toKanji', 'sens → 漢'], ['type', '✍ Taper la lecture']].map(([k, l]) => chip(l, c.dir === k, `kanji.dir:${k}`, 'sub')).join('')}</div>`;
+    h += `<div data-l="Niveau" class="row">${lv.map(([k, l]) => chip(l, c.lvl === k, `kanji.lvl:${k}`, 'sub')).join('')}</div>`;
+    if (c.set !== 'story') h += `<div data-l="Sens" class="row">${[['toFr', '漢 → sens'], ['toKanji', 'sens → 漢'], ['type', '✍ Taper la lecture']].map(([k, l]) => chip(l, c.dir === k, `kanji.dir:${k}`, 'sub')).join('')}</div>`;
   } else if (t === 'mots') {
     const c = S.mots;
-    h += `<div class="row">${chip('<span class="jp">ひらがな</span> Mots japonais', c.set === 'hira', 'mots.set:hira')}${chip('<span class="jp">カタカナ</span> Mots empruntés', c.set === 'kata', 'mots.set:kata')}${chip('漫画 Connus de mes mangas', c.set === 'manga', 'mots.set:manga')}${chip('📦 Mon lot de mots', c.set === 'lot', 'mots.set:lot')}</div>`;
+    h += `<div data-l="Quels mots" class="row">${chip('<span class="jp">ひらがな</span> Mots japonais', c.set === 'hira', 'mots.set:hira')}${chip('<span class="jp">カタカナ</span> Mots empruntés', c.set === 'kata', 'mots.set:kata')}${chip('漫画 Connus de mes mangas', c.set === 'manga', 'mots.set:manga')}${chip('📦 Mon lot de mots', c.set === 'lot', 'mots.set:lot')}</div>`;
     if ((c.set === 'manga' || c.set === 'lot') && LIB.length > 1) {
       const cur = kanjiVols(c.vol).length === 1 ? String(c.vol) : 'all', short = t => t.length > 22 ? t.slice(0, 21) + '…' : t;
-      h += `<div class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'mots.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'mots.vol:' + v.id)).join('')}</div>`;
+      h += `<div data-l="Quel tome" class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'mots.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'mots.vol:' + v.id)).join('')}</div>`;
     }
     if (c.set === 'lot') {
       const size = +(c.size || 10), L = lotWords(c.vol, size);
-      h += `<div class="row">${['5', '10', '20'].map(s => chip(s + ' mots', String(size) === s, 'mots.size:' + s, 'sub')).join('')}</div>`;
+      h += `<div data-l="Taille du lot" class="row">${['5', '10', '20'].map(s => chip(s + ' mots', String(size) === s, 'mots.size:' + s, 'sub')).join('')}</div>`;
       h += `<div class="tip" style="margin:.2rem 0 .5rem">${L.lot.length ? `Tes <b>${L.lot.length}</b> mots du moment, les plus fréquents de ${LIB.length > 1 && kanjiVols(c.vol).length === 1 ? 'ce tome' : 'tes mangas'}. Un mot est <b>su par cœur</b> quand tu l'as réussi <b>3 jours différents</b> (●●●), ou si tu le coches ✓ : il est alors remplacé par le suivant.
         <div class="lot-list">${L.lot.map(x => `<span class="lot-w"><b class="jp">${esc(x.w.jp)}</b> <small>${esc(shortM(meaning(x.w)).split(/[;；,]/)[0])}</small> <i>${lotDots(x.w)}</i></span>`).join('')}</div>
         <small>${L.mastered} mot${L.mastered > 1 ? 's' : ''} su${L.mastered > 1 ? 's' : ''} · encore ${Math.max(0, L.left - L.lot.length)} après ce lot. Ton lot est aussi dans la ▶ révision du jour.</small>` : 'Ton lot est vide : importe un manga et un dictionnaire dans 漫画 Manga.'}</div>`;
     }
     if (c.set === 'manga') { const n = new Set(), wk = new Set(); for (const v of kanjiVols(c.vol)) for (const w of v.words) if (!w.ign && wordState(w) === 'done') { n.add(w.jp); const e = SRS[mKey(w)]; if (e && e.lvl < 4) wk.add(w.jp); }
-      if (LIB.length) h += `<div class="row">${chip(`Tous (${n.size})`, c.filt !== 'weak', 'mots.filt:all', 'sub')}${chip(`À consolider (${wk.size})`, c.filt === 'weak', 'mots.filt:weak', 'sub')}</div>`;
+      if (LIB.length) h += `<div data-l="Lesquels" class="row">${chip(`Tous (${n.size})`, c.filt !== 'weak', 'mots.filt:all', 'sub')}${chip(`À consolider (${wk.size})`, c.filt === 'weak', 'mots.filt:weak', 'sub')}</div>`;
       h += `<div class="tip" style="margin:.2rem 0 .5rem">${LIB.length ? `<b>${n.size}</b> mot${n.size > 1 ? 's' : ''} marqué${n.size > 1 ? 's' : ''} connu${n.size > 1 ? 's' : ''} ${LIB.length > 1 && kanjiVols(c.vol).length === 1 ? 'dans ce tome' : 'dans tes mangas'}. Un mot raté <b>reste connu</b> mais passe dans « À consolider » et revient en premier, jusqu'à ce que tu le réussisses plusieurs fois de suite.` : 'Importe un manga dans 漫画 Manga pour vérifier ici les mots que tu as marqués connus.'}</div>`; }
-    h += `<div class="row">${[['toFr', '日本語 → sens'], ['toJp', 'sens → 日本語'], ['type', '✍ Taper la lecture']].map(([k, l]) => chip(l, c.dir === k, `mots.dir:${k}`, 'sub')).join('')}</div>`;
-    if ((c.set === 'manga' || c.set === 'lot') && (c.dir || 'toFr') === 'toFr') h += `<div class="row">${chip('🧩 Dans leurs bulles', S.ctx !== false, 'ctx:on', 'sub')}${chip('Mot seul', S.ctx === false, 'ctx:off', 'sub')}</div>`;
+    h += `<div data-l="Sens" class="row">${[['toFr', '日本語 → sens'], ['toJp', 'sens → 日本語'], ['type', '✍ Taper la lecture']].map(([k, l]) => chip(l, c.dir === k, `mots.dir:${k}`, 'sub')).join('')}</div>`;
+    if ((c.set === 'manga' || c.set === 'lot') && (c.dir || 'toFr') === 'toFr') h += `<div data-l="Affichage" class="row">${chip('🧩 Dans leurs bulles', S.ctx !== false, 'ctx:on', 'sub')}${chip('Mot seul', S.ctx === false, 'ctx:off', 'sub')}</div>`;
   } else if (t === 'phrases') {
     const c = S.phrases;
-    h += `<div class="row">${chip('Phrases simples', c.set === 'simple', 'phrases.set:simple')}${chip('Phrases mixtes', c.set === 'mixed', 'phrases.set:mixed')}${chip('<span class="jp">文法</span> Grammaire N5 · N4', c.set === 'grammar', 'phrases.set:grammar')}${chip('💬 Mes bulles', c.set === 'bubbles', 'phrases.set:bubbles')}${chip('📗 Grammaire de mes mangas', c.set === 'mgram', 'phrases.set:mgram')}</div>`;
+    h += `<div data-l="Quoi" class="row">${chip('Phrases simples', c.set === 'simple', 'phrases.set:simple')}${chip('Phrases mixtes', c.set === 'mixed', 'phrases.set:mixed')}${chip('<span class="jp">文法</span> Grammaire N5 · N4', c.set === 'grammar', 'phrases.set:grammar')}${chip('💬 Mes bulles', c.set === 'bubbles', 'phrases.set:bubbles')}${chip('📗 Grammaire de mes mangas', c.set === 'mgram', 'phrases.set:mgram')}</div>`;
     if (c.set === 'mgram' && LIB.length > 1) {
       const cur = kanjiVols(c.vol).length === 1 ? String(c.vol) : 'all', short = t => t.length > 22 ? t.slice(0, 21) + '…' : t;
-      h += `<div class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'phrases.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'phrases.vol:' + v.id)).join('')}</div>`;
+      h += `<div data-l="Quel tome" class="row vol-chips">${chip('Tous les tomes', cur === 'all', 'phrases.vol:all')}${LIB.map(v => chip(esc(short(v.title)), cur === String(v.id), 'phrases.vol:' + v.id)).join('')}</div>`;
     }
-    if (c.set === 'mgram') h += `<div class="row">${chip('📖 Romaji et mots affichés', c.help !== 'off', 'phrases.help:on', 'sub')}${chip('Sans aide', c.help === 'off', 'phrases.help:off', 'sub')}</div>`;
+    if (c.set === 'mgram') h += `<div data-l="Aide" class="row">${chip('📖 Romaji et mots affichés', c.help !== 'off', 'phrases.help:on', 'sub')}${chip('Sans aide', c.help === 'off', 'phrases.help:off', 'sub')}</div>`;
     if (c.set === 'mgram') { const n = mangaGrammar(c.vol).length; h += `<div class="tip" style="margin:.2rem 0 .5rem">${n ? `<b>${n}</b> formes de grammaire repérées, de la plus fréquente à la plus rare. Le quiz te les montre dans tes vraies bulles.` : 'Aucune grammaire repérée pour l\'instant (importe un manga ou mets à jour tes tomes dans 漫画 Manga).'} <button class="small-btn" onclick="openGramList()">📗 Voir la liste et les leçons</button></div>`; }
-    if (c.set === 'grammar') h += `<div class="row">${chip('🇫🇷 Traduction et mots affichés', c.help !== 'off', 'phrases.help:on', 'sub')}${chip('Sans aide', c.help === 'off', 'phrases.help:off', 'sub')}</div>`;
+    if (c.set === 'grammar') h += `<div data-l="Aide" class="row">${chip('🇫🇷 Traduction et mots affichés', c.help !== 'off', 'phrases.help:on', 'sub')}${chip('Sans aide', c.help === 'off', 'phrases.help:off', 'sub')}</div>`;
     if (c.set === 'bubbles') { const r = bubblesInReach('all');
       h += `<div class="tip" style="margin:.2rem 0 .5rem">Les bulles que tu ajoutes depuis 漫画 Manga (📖 Lire → touche une bulle → 💬). Essaie de comprendre la bulle, puis révèle : furigana, sens des mots et grammaire.
         ${r.length ? `<br><br>✨ <b>${r.length}</b> bulle${r.length > 1 ? 's' : ''} à ta portée : tu y connais tous les mots sauf un. C'est là qu'on apprend le mieux. <button class="small-btn ok" id="addReach">＋ Ajouter les ${Math.min(10, r.length)} meilleures</button>` : ''}</div>`; }
-    if (c.set === 'grammar') h += `<div class="row">${[['all', 'Tout mélanger'], ['particules', 'N5 · Particules'], ['verbes', 'N5 · Verbes'], ['structures', 'N5 · Adjectifs & structures'], ['n4', 'N4']].map(([k, l]) => chip(l, c.cat === k, `phrases.cat:${k}`, 'sub')).join('')}</div>`;
+    if (c.set === 'grammar') h += `<div data-l="Thème" class="row">${[['all', 'Tout mélanger'], ['particules', 'N5 · Particules'], ['verbes', 'N5 · Verbes'], ['structures', 'N5 · Adjectifs & structures'], ['n4', 'N4']].map(([k, l]) => chip(l, c.cat === k, `phrases.cat:${k}`, 'sub')).join('')}</div>`;
   }
   if (t !== 'manga' && !(t === 'kanji' && S.kanji.set === 'story') && !(t === 'phrases' && S.phrases.set === 'bubbles')) h += `<div class="divider"></div>${gameRow()}`;
   if (t === 'manga') { $('controls').innerHTML = ''; return; }
+  if (V2) {   // style appli : titre de l'écran, résumé des réglages, et les réglages dans une feuille qui monte du bas
+    const ti = quizTitle(), ic = { bases: ['#ff5c8a', 'かな'], kanji: ['#ff9f43', '漢字'], mots: ['#22d3a5', '言葉'], phrases: ['#5aa9ff', '文'] }[t] || ['#5aa9ff', '文'];
+    h = `<div class="h-date q-head"><button class="rbtn" id="qBack" title="Tous les entraînements">‹</button><div style="flex:1;min-width:0"><div class="h-eyebrow">// Apprendre</div><h2>${esc(ti)}</h2></div></div>
+      <button class="setbar ${QS ? 'open' : ''}" id="setbar"><span>⚙</span><span class="sum">${summary()}</span><span class="car">Réglages</span></button>` +
+      (QS ? `<div class="qs-bg" id="qsBg"></div><div class="setpanel qsheet"><div class="qs-grab"></div><div class="qs-head"><span class="h-ic" style="background:color-mix(in srgb,${ic[0]} 18%,transparent);color:${ic[0]}">${ic[1]}</span><div><b>${esc(ti)}</b><small>réglages gardés pour la prochaine fois</small></div><button class="rbtn" id="qsX" title="Fermer">✕</button></div>${h}<button class="h-go qs-go" id="qsGo">Lancer</button></div>` : '');
+  } else
   h = `<button class="setbar ${S.panel ? 'open' : ''}" id="setbar"><span>⚙</span><span class="sum">${summary()}</span><span class="car">▾</span></button>` + (S.panel ? `<div class="setpanel">${h}</div>` : '');
   $('controls').innerHTML = h;
-  $('setbar').onclick = () => { S.panel = !S.panel; saveSettings(); renderControls(); };
+  $('setbar').onclick = () => { if (V2) QS = !QS; else { S.panel = !S.panel; saveSettings(); } renderControls(); };
+  if (V2) { const shut = () => { QS = false; renderControls(); }; $('qBack').onclick = () => goTab('learn'); if ($('qsGo')) { $('qsGo').onclick = $('qsX').onclick = $('qsBg').onclick = shut; qsLabel(); } }
   $('controls').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act));
   if ($('addReach')) $('addReach').onclick = () => { const r = bubblesInReach('all').slice(0, 10); r.forEach(x => setBubble(bKey(x.v, x.p, x.bi), true)); render(); };
 }
+let QS = false;   // v2 : feuille de réglages ouverte (pour cette visite seulement, pas gardé)
+function quizTitle() {
+  const t = S.tab;
+  if (t === 'bases') return 'Hiragana et katakana';
+  if (t === 'kanji') return S.kanji.set === 'story' ? 'Histoires en kanji' : 'Kanji';
+  if (t === 'mots') return 'Mots';
+  return { grammar: 'Leçons N5 · N4', mgram: 'Grammaire de mes mangas', bubbles: 'Mes bulles' }[S.phrases.set] || 'Phrases';
+}
+function qsLabel() { const b = $('qsGo'); if (b) b.textContent = S.tab === 'kanji' && S.kanji.set === 'story' ? 'Lancer' : Q && Q.total && isFinite(Q.total) ? `Lancer · ${Q.total} question${Q.total > 1 ? 's' : ''}` : Q && Q.game === 'survie' ? 'Lancer · 3 vies' : 'Lancer'; }
 function summary() {
   const t = S.tab, G = { normal: '🎯 Normal', flash: '🃏 Cartes', chrono: '⏱ Chrono', survie: '💀 Survie', libre: '∞ Libre' };
   let p = [];
@@ -15373,17 +15733,151 @@ function render() {
   if (S.tab !== 'manga' || DAILY) { const bg = $('mangaBg'); if (bg) bg.classList.remove('show'); }
   document.body.dataset.tab = DAILY ? 'phrases' : S.tab;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', !DAILY && b.dataset.tab === S.tab));
+  if (V2) { document.body.dataset.view = DAILY ? 'daily' : S.tab === 'home' || S.tab === 'manga' ? S.tab : S.tab === 'learn' ? 'hub' : 'learn'; navMark(); }
   if (DAILY) return renderDaily();
+  if (V2 && (S.tab === 'home' || S.tab === 'learn')) { try { updateDueBadge(); } catch (e) { } $('controls').innerHTML = ''; Q = null; return S.tab === 'home' ? renderHome() : renderLearnHub(); }
   try { updateDueBadge(); } catch (e) { }   // les cartes ratées reviennent au bout de 10 min : on remet le compteur à jour
   renderControls();
   if (S.tab === 'manga') return renderManga();
   if (S.tab === 'kanji' && S.kanji.set === 'story') return renderStory();
   const src = getSource();
   startQuiz(src, src ? { game: src.game, keepOrder: !!src.ordered } : {});
+  if (V2) qsLabel();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { DAILY = false; S.tab = b.dataset.tab; saveSettings(); render(); });
+// ── v2 : navigation par les 4 onglets du bas ──
+function closeOverlays() { document.querySelectorAll('.overlay.show').forEach(o => o.classList.remove('show')); if (typeof hideSheet === 'function') hideSheet(); }
+function goTab(t) { closeOverlays(); DAILY = false; S.tab = t; saveSettings(); render(); scrollTo(0, 0); }
+function navMark(me) {
+  const v = me ? 'me' : DAILY || S.tab === 'home' ? 'home' : S.tab === 'manga' ? 'manga' : 'learn';
+  document.querySelectorAll('#bnav [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === v));
+}
+document.querySelectorAll('#bnav [data-nav]').forEach(b => b.onclick = () => {
+  const n = b.dataset.nav; QS = false;
+  if (n === 'me') { closeOverlays(); DAILY = false; openProgress(); navMark(true); document.body.dataset.view = 'me'; return; }
+  if (n === 'manga' && S.tab === 'manga' && !DAILY && !$('progressScreen').classList.contains('show') && M.vol != null) { M.vol = null; }   // 2e appui : retour à la bibliothèque
+  goTab(n);
+});
 $('btnDaily').onclick = () => { DAILY = true; if (typeof closeProgress === 'function') closeProgress(); render(); scrollTo(0, 0); };
 
+
+// ═════════════ V2 : ÉCRANS « AUJOURD'HUI » ET « APPRENDRE » ═════════════
+// Série du moment = le tome où se concentre ton lot de mots (S.mots.vol). Suggestion : le plus proche des 90 %.
+function focusVol() { const id = S.mots && S.mots.vol; return id && id !== 'all' ? LIB.find(v => String(v.id) === String(id)) || null : null; }
+function suggestFocus() { let best = null, bs = Infinity; for (const v of LIB) { const s = volStats(v); if (s.to90 > 0 && s.to90 < bs) { bs = s.to90; best = v; } } return best; }
+function setFocus(id) { S.mots = Object.assign({}, S.mots, { vol: id == null || id === 'all' ? 'all' : String(id) }); saveSettings(); }
+function streakDays() {
+  const has = k => { const h = HIST[k]; return !!h && Object.values(h.r || {}).some(x => x > 0); }, d = new Date();
+  if (!has(dayKey(d))) d.setDate(d.getDate() - 1);   // pas encore révisé aujourd'hui : la série continue depuis hier
+  let n = 0; while (has(dayKey(d)) && n < 3650) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function wordsPerWeek() {   // rythme réel : mots de tes mangas devenus « connus » sur les 14 derniers jours
+  const d = new Date(), now = (HIST[dayKey(d)] || {}).mw; d.setDate(d.getDate() - 14);
+  let old = null; for (let i = 0; i < 14 && old == null; i++) { const h = HIST[dayKey(d)]; if (h && h.mw != null) old = h.mw; d.setDate(d.getDate() + 1); }
+  return now != null && old != null && now > old ? Math.round((now - old) / 2) : 0;
+}
+const hRow = (col, ic, t, sub) => `<div class="h-row"><span class="h-ic" style="background:color-mix(in srgb,${col} 18%,transparent);color:${col}">${esc(String(ic))}</span><div><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
+function openVolAt(v, p, view) { M.vol = v.id; M.view = view || 'read'; if (p != null) { M.page = p; v.last = p; } goTab('manga'); }
+function renderHome() {
+  const d = dailyKeys(), n = d.due.length + d.fresh.length + d.lesson.length + d.lot.length;
+  const L = d.li != null ? DATA.grammar[d.li] : null, G = d.gp ? GPI[d.gp] : null, st = streakDays();
+  const date = new Date().toLocaleDateString('fr-FR', V2 ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'long', day: 'numeric', month: 'long' });
+  const lastId = load('nihongo_lastvol', null), lv = LIB.find(v => v.id === lastId) || LIB[0] || null;
+  const fv = focusVol(), sug = fv ? null : suggestFocus();
+  const jp = Math.ceil((new Date(2027, 7, 1) - new Date(new Date().toDateString())) / 864e5);   // objectif : le Japon, août 2027
+  let h = `<div class="h-date"><div><div class="h-eyebrow">// ${esc(date)}${jp > 0 ? ` · Japon J-${jp}` : ''}</div><h2>Aujourd'hui</h2></div>${st ? `<span class="h-streak" title="${st} jour${st > 1 ? 's' : ''} de suite">🔥 ${st} jour${st > 1 ? 's' : ''}</span>` : ''}</div>`;
+  h += `<div class="h-card main">`;
+  if (n) h += `<div class="h-top"><span class="h-title">Ta séance du jour</span><span class="h-min">${n} carte${n > 1 ? 's' : ''} · ≈ ${Math.max(1, Math.round(Math.min(n, 40) * 0.3))} min</span></div>${n > 40 ? '<small class="h-note">par séries de 40</small>' : ''}<div class="h-rows">
+      ${d.due.length ? hRow(V2 ? '#8a4fff' : '#ffd166', d.due.length, 'À revoir', d.dueAll.length > d.due.length ? `les plus fragiles d'abord · ${d.dueAll.length - d.due.length} attendent demain` : 'mots, kanji, bulles et grammaire mélangés') : ''}
+      ${d.lot.length ? hRow('#06d6a0', d.lot.length, 'Ton lot de mots', fv ? 'tirés de « ' + fv.title + ' »' : 'les plus fréquents de tes tomes') : ''}
+      ${d.fresh.length ? hRow('#e056fd', d.fresh.length, 'Mots de tes lectures', 'touchés en lisant, jamais révisés') : ''}
+      ${L && d.lesson.length ? hRow('#54a0ff', '文', `Leçon ${L.level} : ${L.point}`, `${d.lesson.length} question${d.lesson.length > 1 ? 's' : ''} pour la mettre en pratique`) : G && d.lesson.length ? hRow('#54a0ff', '文', `${G.jp} — ${G.fr}`, 'grammaire tirée de tes mangas') : ''}
+    </div><button class="h-go" id="hGo">Commencer</button>`;
+  else h += `<div class="h-top"><span class="h-title">Tout est fait pour aujourd'hui</span></div><div class="tip" style="margin-bottom:.8rem">Tes cartes reviendront au bon moment. C'est le moment idéal pour lire${lv ? ' un peu' : ''}.</div>${L && d.more ? '<button class="h-go ghost" id="hPlus">Une leçon de plus</button>' : ''}`;
+  h += `</div>`;
+  if (lv) {
+    const s = volStats(lv), img = hasImages(lv), pg = img ? Math.min(lv.last || 0, lv.pages.length - 1) : null;
+    h += `<div class="h-card"><div class="h-cont" id="hCont"><div class="h-cover" id="hCover">漫</div><div style="flex:1;min-width:0"><div class="h-eyebrow">Continuer la lecture</div>
+      <div style="font-weight:800;font-size:1.05rem;margin:.2rem 0;line-height:1.3">${esc(lv.title)}</div>
+      <small style="color:var(--muted)">${img ? `page ${pg + 1} / ${lv.pages.length} · ` : ''}${s.cov} % des mots connus</small>
+      <div class="h-bar"><div style="width:${img ? Math.round((pg + 1) / lv.pages.length * 100) : s.cov}%;background:#e056fd"></div></div></div><span class="h-chev">›</span></div></div>`;
+  }
+  if (LIB.length) {
+    const v = fv || sug, s = v ? volStats(v) : null, rate = wordsPerWeek();
+    const h0 = h; h = '';
+    h += `<div class="h-card"><div class="h-eyebrow">Ta série du moment</div>`;
+    if (v && s) h += `<div style="font-weight:800;font-size:1.05rem;margin:.3rem 0 .1rem">${esc(v.title)}</div>
+      <div class="h-bar"><div style="width:${s.cov}%"></div></div>
+      <small style="color:var(--muted);line-height:1.5;display:block">${s.cov} % connus · ${s.to90 ? `encore <b style="color:var(--text)">${s.to90} mots</b> pour lire à 90 %` : 'objectif 90 % atteint'}${rate && s.to90 ? ` · ≈ ${Math.max(1, Math.ceil(s.to90 / rate))} semaine${Math.ceil(s.to90 / rate) > 1 ? 's' : ''} à ton rythme (+${rate} mot${rate > 1 ? 's' : ''} / semaine)` : ''}</small>
+      ${fv ? '' : `<small class="h-note" style="margin-top:.5rem">Le plus proche des 90 % : tes nouveaux mots peuvent venir de lui. Tes révisions continuent sur tous tes tomes.</small><button class="h-go alt" id="hFocus" style="margin-top:.6rem">Me concentrer sur ce tome</button>`}`;
+    h += `<select class="h-sel" id="hSel"><option value="all"${fv ? '' : ' selected'}>Tous mes tomes (pas de série du moment)</option>${LIB.map(x => `<option value="${x.id}"${fv && fv.id === x.id ? ' selected' : ''}>${esc(x.title)} · ${volStats(x).cov} %</option>`).join('')}</select></div>`;
+    const serie = h; h = h0;
+    const reach = bubblesInReach(fv ? String(fv.id) : 'all').slice(0, 2);
+    if (reach.length) h += `<div class="h-card h-plain"><div class="h-sec"><b>Bulles à ta portée</b><small>un seul mot inconnu</small></div><div class="h-bubs">${reach.map((r, i) => `<button class="h-bub" data-reach="${i}"><span class="jp">${esc(blockText(r.v.pages[r.p].blocks[r.bi]))}</span><small>${esc(r.v.title.slice(0, 22))}${r.v.pages.length > 1 ? ' · p.' + (r.p + 1) : ''}</small></button>`).join('')}</div></div>`;
+    h += serie;
+    $('view').innerHTML = h;
+    if (lv) { bgURL(lv).then(u => { const c = $('hCover'); if (c && u) { c.style.backgroundImage = `url("${u}")`; c.textContent = ''; } }); $('hCont').onclick = () => openVolAt(lv, null, 'read'); }
+    if ($('hFocus')) $('hFocus').onclick = () => { setFocus(v.id); renderHome(); };
+    $('hSel').onchange = e => { setFocus(e.target.value); updateDueBadge(); renderHome(); };
+    document.querySelectorAll('[data-reach]').forEach(b => b.onclick = () => { const r = reach[+b.dataset.reach]; openVolAt(r.v, r.p, 'read'); });
+  } else {
+    h += `<div class="h-card"><div class="h-eyebrow">Commence par un manga</div><div class="tip" style="margin:.4rem 0 .8rem">Importe un tome (.mokuro, .cbz, .epub ou du texte) : le site en tire ses mots, sa grammaire et ses kanji.</div><button class="h-go alt" id="hImport">Importer un tome</button></div>`;
+    $('view').innerHTML = h;
+    $('hImport').onclick = () => goTab('manga');
+  }
+  if ($('hGo')) $('hGo').onclick = () => { DAILY = true; render(); scrollTo(0, 0); };
+  if ($('hPlus')) $('hPlus').onclick = () => { const t = dayKey(), k = S.lessonPlus && S.lessonPlus.day === t ? S.lessonPlus.n : 0; S.lessonPlus = { day: t, n: k + 1 }; saveSettings(); updateDueBadge(); renderHome(); };
+}
+function renderLearnHub() {
+  const seenOf = (list, kf) => list.filter(x => mastery(kf(x)) >= 0).length, mastOf = (list, kf) => list.filter(x => mastery(kf(x)) === 3).length;
+  const kana = [...DATA.hira, ...DATA.kata], kanaPc = Math.round(mastOf(kana, x => x.jp) / kana.length * 100);
+  const lessonsDone = DATA.grammar.filter((L, i) => lessonKeys(i).every(k => SRS[k])).length;
+  let mw = 0; for (const k in SRS) if (k.startsWith('m:') && mastery(k) === 3) mw++;
+  const gpSeen = LIB.length ? mangaGrammar('all').filter(a => gpMastery(a.g.id) >= 0).length : 0, gpAll = LIB.length ? mangaGrammar('all').length : 0;
+  const nb = bubbleList().length;
+  const card = (id, col, ic, t, sub, em, pc) => `<button class="l-card" data-go="${id}"><span class="h-ic" style="background:color-mix(in srgb,${col} 18%,transparent);color:${col}">${ic}</span><div><b>${t}</b>${pc != null ? `<span class="l-prog"><i><u style="width:${pc}%;background:${col}"></u></i><small>${em}</small></span>` : `<small>${sub}</small>`}</div>${em && pc == null ? `<em style="color:${col}">${em}</em>` : ''}${pc != null ? '' : '<span class="l-chev">›</span>'}</button>`;
+  $('view').innerHTML = `<div class="h-date"><div><div class="h-eyebrow">// Tous les entraînements</div><h2>Apprendre</h2></div></div>
+    <div class="h-sub">Ta séance du jour mélange déjà tout au bon moment. Ici, tu choisis un entraînement précis.</div>
+    <div class="l-sec">Vocabulaire</div>
+    ${card('mots', '#22d3a5', '言葉', 'Mots', 'ton lot, les mots connus de tes tomes, les listes N5', mw ? mw + ' appris' : '')}
+    ${card('kanji', '#ff9f43', '漢字', 'Kanji', 'les kanji de tes tomes, ou par niveau', mastOf(DATA.kanji, x => x.jp) + ' / ' + DATA.kanji.length)}
+    <div class="l-sec">Grammaire</div>
+    ${card('grammar', '#5aa9ff', '文法', 'Leçons N5 · N4', '', lessonsDone + ' / ' + DATA.grammar.length, Math.round(lessonsDone / DATA.grammar.length * 100))}
+    ${card('mgram', '#e056fd', '漫画', 'Grammaire de mes mangas', 'les formes repérées dans tes bulles, des plus fréquentes aux plus rares', gpAll ? gpSeen + ' / ' + gpAll : '')}
+    <div class="l-sec">Lecture</div>
+    ${card('bubbles', '#e056fd', '吹', 'Mes bulles', 'les bulles que tu as gardées en lisant', nb ? String(nb) : '')}
+    ${card('phrases', '#5aa9ff', '文', 'Phrases', 'phrases simples et mixtes du niveau N5', '')}
+    <div class="l-sec">Écriture</div>
+    ${card('bases', '#ff5c8a', 'かな', 'Hiragana et katakana', '', (kanaPc >= 90 ? 'maîtrisés à ' : '') + kanaPc + ' %', kanaPc)}`;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const g = b.dataset.go; QS = true;
+    if (g === 'grammar' || g === 'mgram' || g === 'bubbles') { S.phrases = Object.assign({}, S.phrases, { set: g }); return goTab('phrases'); }
+    if (g === 'phrases') { if (!['simple', 'mixed'].includes(S.phrases.set)) S.phrases = Object.assign({}, S.phrases, { set: 'simple' }); return goTab('phrases'); }
+    goTab(g);
+  });
+}
+
+// version épurée : les émojis des boutons et titres passent en noir et blanc (même texte, juste moins criard)
+if (CLEAN) {
+  // vrais émojis seulement (pas ▶ ✓ ✕ ←)
+  const EMO = /([\u{1F000}-\u{1FAFF}](?:\uFE0F|\u200D[\u{1F000}-\u{1FAFF}])*)/u, SEL = 'button,.chip,.small-btn,summary,.sec-title,.setbar,.dailybar span,label,.vol-actions,.reader-acts,.row-label,.tip b';
+  const tame = root => {
+    const hosts = root.matches && root.matches(SEL) ? [root] : []; if (root.querySelectorAll) hosts.push(...root.querySelectorAll(SEL));
+    for (const h of hosts) {
+      const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; let n;
+      while ((n = w.nextNode())) if (EMO.test(n.nodeValue) && !(n.parentElement && n.parentElement.classList.contains('emo'))) nodes.push(n);
+      for (const t of nodes) {
+        const parts = t.nodeValue.split(EMO); if (parts.length < 2) continue;
+        const frag = document.createDocumentFragment();
+        parts.forEach((x, i) => { if (!x) return; if (i % 2) { const sp = document.createElement('span'); sp.className = 'emo'; sp.textContent = x; frag.appendChild(sp); } else frag.appendChild(document.createTextNode(x)); });
+        t.replaceWith(frag);
+      }
+    }
+  };
+  new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeType === 1) tame(nd); else if (nd.nodeType === 3 && nd.parentElement) tame(nd.parentElement); }).observe(document.body, { childList: true, subtree: true });
+  tame(document.body);
+}
 // ═════════════ RÉVISION DU JOUR (tous onglets) ═════════════
 function dailySource() {
   const saved = JSON.stringify(S), subs = [];
@@ -16156,7 +16650,7 @@ async function fillMeanings(v, force) {
   await saveVol(v); return n;
 }
 // sens d'un mot : ta note d'abord ; pour les verbes courants écrits en kana (いう, する, いる…), le sens usuel plutôt que le 1er du dictionnaire (いう → dire, pas « se coiffer »)
-const meaning = w => w.fr || (!hasKanji(w.jp) && typeof BASIC_FR !== 'undefined' && BASIC_FR[w.jp]) || w.d || '';
+const meaning = w => w.fr || w.ctx || (!hasKanji(w.jp) && typeof BASIC_FR !== 'undefined' && BASIC_FR[w.jp]) || w.d || '';
 
 // ── Kanji de mes mangas ──
 let MK = null;
@@ -16510,12 +17004,12 @@ function listIndex() {
   DATA.kanjiWords.forEach(x => add(x, x.kana)); DATA.hiraWords.forEach(x => add(x, x.jp)); DATA.kataWords.forEach(x => add(x)); DATA.kanji.forEach(x => add(x));
 }
 function listKeysOf(w) {
-  const c = LISTK.get(w); if (c && c.fr === w.fr && c.d === w.d) return c.out;   // recalculé si le sens du mot change (dictionnaire, ta note)
+  const c = LISTK.get(w); if (c && c.fr === w.fr && c.d === w.d && c.ctx === w.ctx) return c.out;   // recalculé si le sens du mot change (dictionnaire, ta note)
   listIndex();
   const out = [], k = LISTW.get(w.jp); if (k) out.push(k);
   const rs = w.kana ? LISTR.get(kataToHira(w.kana)) : null;
   if (rs) { const m = frWords(meaning(w)); if (m.size) for (const r of rs) if (r.k !== k && [...r.fr].some(x => m.has(x))) out.push(r.k); }
-  LISTK.set(w, { fr: w.fr, d: w.d, out }); return out;
+  LISTK.set(w, { fr: w.fr, d: w.d, ctx: w.ctx, out }); return out;
 }
 function listState(w) {
   let best = null;
@@ -16726,8 +17220,8 @@ function renderManga() {
 
 function renderLibrary() {
   const dl = 'https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/';
-  $('view').innerHTML = `
-    <div class="drop" id="drop"><div class="big">📖</div><h3>Importer un manga</h3>
+  const impH = `
+    <div class="drop${CLEAN && LIB.length ? ' compact' : ''}" id="drop"><div class="big">📖</div><h3>Importer un manga</h3>
       <p>Le fichier <b>.mokuro</b> du volume, idéalement <b>avec ses images</b> (sélectionne-les ensemble, ou un .cbz / .zip / .epub qui contient tout). Un <b>EPUB de roman</b> (texte) s'importe seul.<br>Le quiz extrait les mots, du plus fréquent au plus rare, et garde les pages pour la lecture.</p>
       <input type="file" id="fileIn" multiple accept=".mokuro,.json,.zip,.cbz,.epub,image/*" hidden></div>
     <div class="btn-row"><button class="btn ghost sm" id="folderBtn">📁 Choisir un dossier</button><button class="btn ghost sm" id="pasteToggle">✍ Coller du texte</button></div>
@@ -16735,25 +17229,37 @@ function renderLibrary() {
     <div id="pasteBox" class="hidden"><textarea class="paste" id="pasteIn" placeholder="Colle du texte japonais ici (une page, des sous-titres, un chapitre)"></textarea>
       <input class="type-input" id="pasteTitle" placeholder="Titre (facultatif)" style="width:100%;font-size:.8rem;margin-bottom:.5rem"><button class="btn full" id="pasteGo">Analyser le texte</button></div>
     <div class="status" id="mStatus"></div>
-    ${LIB.some(v => (v.ana || 1) < ANA) ? `<div class="prepbar">🔄 Mise à jour de l'analyse : <b>repérage de la grammaire amélioré</b> (📗 dans 文 Phrases). Ta progression est gardée. <button class="small-btn ok" id="reana">Mettre à jour mes tomes</button></div>` : ''}
-    <div class="sec-title lib-title"><span>Ma bibliothèque</span>${LIB.some(hasImages) ? '<button class="small-btn" id="libBg">🎨 Fond</button>' : ''}</div>
-    <div id="libList"></div>
-    <div class="sec-title">Dictionnaire (pour le sens des mots)</div>
+`, updH = `    ${LIB.some(v => (v.ana || 1) < ANA) ? `<div class="prepbar">🔄 Mise à jour de l'analyse : <b>repérage de la grammaire amélioré</b> (📗 dans 文 Phrases). Ta progression est gardée. <button class="small-btn ok" id="reana">Mettre à jour mes tomes</button></div>` : ''}`, libH = `    <div class="sec-title lib-title"><span>Ma bibliothèque</span>${LIB.some(hasImages) ? '<button class="small-btn" id="libBg">🎨 Fond</button>' : ''}</div>
+    <div id="libList"></div>`, dicH = `    <div class="sec-title">Dictionnaire (pour le sens des mots)</div>
     <div class="tip">${DICTS.length ? DICTS.map(d => `<div class="dict-row"><span>${d.kind === 'kanji' ? '漢' : '📚'} ${esc(d.title)} · ${d.count.toLocaleString('fr-FR')} ${d.kind === 'kanji' ? 'kanji' : 'entrées'}</span><button class="small-btn ko" data-ddel="${d.id}">Retirer</button></div>`).join('') :
       'Aucun dictionnaire. Sans lui, le quiz donne la lecture des mots mais pas leur sens.'}
       <div style="margin-top:.5rem">Pour les mots : <a href="${dl}JMdict_french.zip">JMdict français</a> (petit, les mots courants) et/ou <a href="${dl}JMdict_english.zip">JMdict anglais</a> (complet, plus lourd).<br>Pour les kanji : <a href="${dl}KANJIDIC_french.zip">KANJIDIC français</a> (2 000 kanji courants) et/ou <a href="${dl}KANJIDIC_english.zip">KANJIDIC anglais</a> (10 000 kanji). Importe chaque .zip sans le décompresser.</div></div>
     <button class="btn ghost sm full" id="dictBtn">📚 Importer un dictionnaire (.zip Yomitan)</button>
     <input type="file" id="dictIn" accept=".zip" hidden>`;
+  // v2 : la bibliothèque d'abord (en couvertures), l'ajout de tomes et les dictionnaires repliés en dessous
+  const dicC = CLEAN && DICTS.length ? dicH.replace('<div class="sec-title">Dictionnaire (pour le sens des mots)</div>', '<div class="sec-title">Dictionnaire (pour le sens des mots)</div><details class="dict-fold"><summary>' + DICTS.length + ' installé' + (DICTS.length > 1 ? 's' : '') + ' · gérer, en ajouter</summary>') + '</details>' : dicH;
+  const avg = LIB.length ? Math.round(LIB.reduce((a, v) => a + volStats(v).cov, 0) / LIB.length) : 0;
+  const v2H = () => `<div class="h-date"><div><div class="h-eyebrow">// ${LIB.length ? `${LIB.length} tome${LIB.length > 1 ? 's' : ''} · ${avg} % connus` : 'Lire'}</div><h2>Bibliothèque</h2></div><div class="h-btns">${LIB.some(hasImages) ? '<button class="rbtn" id="libBg" title="Fond de la bibliothèque">🎨</button>' : ''}<button class="rbtn plus" id="libAdd" title="Ajouter un tome ou un dictionnaire">＋</button></div></div>
+    ${updH}<div id="libList"></div><details class="lib-add" id="libAddBox"${LIB.length ? '' : ' open'}><summary>Ajouter un tome · dictionnaires</summary>${impH}${dicH}</details>`;
+  $('view').innerHTML = V2 ? v2H() : impH + updH + libH + dicC;
   const list = $('libList');
-  list.innerHTML = LIB.length ? '' : '<div class="empty">Aucun manga pour l\'instant.</div>';
+  list.innerHTML = LIB.length || V2 ? '' : '<div class="empty">Aucun manga pour l\'instant.</div>';
   for (const v of LIB) {
     const s = volStats(v), row = document.createElement('div'); row.className = 'vol';
-    row.innerHTML = `<div class="cover" data-cover="${v.id}">漫</div><div class="vol-info"><div class="vol-title">${esc(v.title)}</div>
+    row.innerHTML = V2 ? `<div class="cover" data-cover="${v.id}">漫</div><div class="vol-title">${esc(v.title)}</div>
+      <div class="v-meta"><div class="minibar"><div style="width:${s.cov}%"></div></div><span>${s.cov} %</span></div>
+      <div class="vol-stats">${v.words.length - s.ign} mots${hasImages(v) ? ` · ${v.pages.length} pages` : ''}</div>
+      <button class="small-btn v-open" data-open="${v.id}" title="Ouvrir ${esc(v.title)}">Ouvrir</button><button class="small-btn ko v-del" data-del="${v.id}" title="Supprimer ce tome">🗑</button>` : `<div class="cover" data-cover="${v.id}">漫</div><div class="vol-info"><div class="vol-title">${esc(v.title)}</div>
       <div class="vol-stats">Tu connais ${s.cov} % des mots · ${v.words.length - s.ign} mots${hasImages(v) ? ` · ${v.pages.length} pages` : ''}</div>
       <div class="minibar"><div style="width:${s.cov}%"></div></div></div>
       <button class="small-btn" data-open="${v.id}">Ouvrir</button><button class="small-btn ko" data-del="${v.id}">🗑</button>`;
     list.appendChild(row);
     bgURL(v).then(u => { if (u) { const c = row.querySelector('.cover'); c.style.backgroundImage = `url("${u}")`; c.textContent = ''; } });
+  }
+  if (V2) {
+    if (LIB.length) list.insertAdjacentHTML('beforeend', `<button class="vol v-new" id="libTile"><span>＋</span><b>Importer un tome</b><small>.mokuro, .cbz, .epub, texte</small></button>`);
+    if ($('libTile')) $('libTile').onclick = () => $('fileIn').click();
+    $('libAdd').onclick = () => { const d = $('libAddBox'); d.open = !d.open; if (d.open) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   }
   const drop = $('drop'), fi = $('fileIn');
   drop.onclick = () => fi.click();
@@ -16823,7 +17329,7 @@ async function reanalyzeVolume(v, tk, onStep) {
   const ws = await analysePagesAsync(tk, pages, onStep);
   pages.forEach((p, pi) => p.blocks.forEach((b, bi) => { if (v.pages[pi].blocks[bi]) v.pages[pi].blocks[bi].t = b.t; }));
   const old = new Map(v.words.map(w => [w.jp, w]));
-  v.words = ws.map(w => { const o = old.get(w.jp) || {}, x = { jp: w.jp, kana: w.kana, n: w.n, f: w.f, ex: w.ex, fr: o.fr || '' }; if (o.ign) x.ign = true; if (o.d) x.d = o.d; return x; });
+  v.words = ws.map(w => { const o = old.get(w.jp) || {}, x = { jp: w.jp, kana: w.kana, n: w.n, f: w.f, ex: w.ex, fr: o.fr || '' }; if (o.ign) x.ign = true; if (o.ignS) x.ignS = 1; if (o.igT) x.igT = o.igT; if (o.d) x.d = o.d; if (o.ctx) x.ctx = o.ctx; if (o.cn) x.cn = o.cn; return x; });
   grammarOfVolume(tk, v);
   v.ana = ANA; MK = null;
   if (DICTS.length) await fillMeanings(v); await saveVol(v);
@@ -16856,22 +17362,26 @@ function renderVolume(v) {
   M.go = null;
   if (M.view !== 'read' || !M.full) exitFull();
   const s = volStats(v);
-  $('view').innerHTML = `
+  const rs = readStats(v.id), gs = Object.keys(v.gram || {}).filter(id => GPI[id]);
+  $('view').innerHTML = (V2 ? volHeadV2(v, s, rs, gs) : `
     <div class="vol-head" id="volHead"><button class="small-btn" id="back">←</button><h2 id="volTitle" title="Renommer">${esc(v.title)}</h2><button class="small-btn" id="volRename" title="Renommer ce tome">✏️</button></div>
     <div class="coverage"><div class="cov-top"><b>${s.cov} %</b> des mots de ce tome connus${s.to90 ? ` · encore <b>${s.to90}</b> mots pour 90 %` : ' · objectif 90 % atteint 🎉'}</div>
       <div class="minibar"><div style="width:${s.cov}%"></div></div>
-      ${(() => { const r = readStats(v.id); return r.pages ? `<div class="cov-top gram-cov">📖 Lecture : <b>${r.pages} / ${v.pages.length}</b> pages lues · <b>${fmt1(r.mpp)}</b> mot${r.mpp >= 2 ? 's' : ''} touché${r.mpp >= 2 ? 's' : ''} par page</div>` : ''; })()}
+      ${(() => { const r = readStats(v.id); return r.pages ? `<div class="cov-top gram-cov">📖 Lecture : <b>${r.pages} / ${v.pages.length}</b> pages lues · <b>${fmt1(r.mpp)}</b> mot${r.mpp >= 2 ? 's' : ''} touché${r.mpp >= 2 ? 's' : ''} par page${cpmText(r)}</div>` : ''; })()}
       ${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); if (!gs.length) return ''; const ok = gs.filter(id => gpMastery(id) === 3).length, seen = gs.filter(id => gpMastery(id) >= 0).length, pc = Math.round(ok / gs.length * 100);
         return `<div class="cov-top gram-cov">📗 Grammaire du tome : <b>${ok} / ${gs.length}</b> formes maîtrisées${seen > ok ? ` · ${seen - ok} en cours` : ''} <button class="small-btn" id="volGram">voir</button></div><div class="minibar gram"><div style="width:${pc}%"></div></div>`; })()}</div>
-    <div class="row">${chip('📋 Mots', M.view === 'words', 'm:words')}${chip('🃏 Réviser', M.view === 'review', 'm:review')}${chip('📖 Lire', M.view === 'read', 'm:read')}</div>
-    <div id="mBody"></div>
-    <div class="vol-actions"><button class="small-btn" id="exportAnki">⬇ Export Anki</button>
+    <div class="row">${chip('📋 Mots', M.view === 'words', 'm:words')}${chip('🃏 Réviser', M.view === 'review', 'm:review')}${chip('📖 Lire', M.view === 'read', 'm:read')}${V2 ? chip('文法 Grammaire', M.view === 'gram', 'm:gram') + chip('漢字 Kanji', M.view === 'kanji', 'm:kanji') + chip('吹 Bulles', M.view === 'bub', 'm:bub') : ''}</div>
+    `) + `<div id="mBody"></div>
+    ${V2 ? '<div class="l-sec">Ce tome</div>' : ''}<div class="vol-actions"><button class="small-btn" id="exportAnki">⬇ Export Anki</button>
       <button class="small-btn" id="addImgs">🖼 ${hasImages(v) ? 'Remplacer les images' : 'Ajouter les images'}</button>
       ${hasImages(v) ? '<button class="small-btn" id="pickBg">🎨 Fond</button>' : ''}
       ${DICTS.length ? '<button class="small-btn" id="refillDict">📚 Recharger les sens</button>' : ''}
-      <input type="file" id="imgIn" multiple accept="image/*,.zip,.cbz" hidden></div>
+      <button class="small-btn" id="sensBtn" title="Fichier de sens préparé pour ce tome (le sens de chaque mot dans ce manga)">✨ Importer des sens</button>
+      ${v.sensT ? '<button class="small-btn ko" id="sensDel" title="Revenir aux sens du dictionnaire">✨ Retirer les sens importés</button>' : ''}
+      <input type="file" id="imgIn" multiple accept="image/*,.zip,.cbz" hidden><input type="file" id="sensIn" accept=".json,application/json" hidden></div>
     <div class="status" id="mStatus"></div>`;
   $('back').onclick = () => { M.vol = null; renderManga(); };
+  if (V2) bgURL(v).then(u => { const c = $('vtCover'); if (c && u) { c.style.backgroundImage = `url("${u}")`; c.textContent = ''; } });
   $('view').querySelectorAll('.row [data-act]').forEach(b => b.onclick = () => { M.view = b.dataset.act.slice(2); M.open = -1; if (M.view !== 'review') M.prep = null; renderVolume(v); });
   $('exportAnki').onclick = () => exportAnki(v);
   if ($('pickBg')) $('pickBg').onclick = () => openBgPicker(v);
@@ -16891,12 +17401,48 @@ function renderVolume(v) {
   };
   $('addImgs').onclick = () => $('imgIn').click();
   $('imgIn').onchange = e => e.target.files.length && handleFiles(e.target.files, v);
+  $('sensBtn').onclick = () => $('sensIn').click();
+  $('sensIn').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const r = applySens(v, JSON.parse(await f.text())); await saveVol(v); if (window.syncSoon) syncSoon(); renderVolume(v);
+      setStatus(`✨ ${r.n} sens ajoutés à ce tome${r.ign ? ` · ${r.ign} mot${r.ign > 1 ? 's' : ''} mis de côté (noms, erreurs du scan)` : ''}${r.miss ? ` · ${r.miss} absent${r.miss > 1 ? 's' : ''} de ce tome` : ''}. Ta progression ne change pas.`); }
+    catch (err) { setStatus('Fichier de sens illisible : ' + (err.message || err), true); }
+  };
+  if ($('sensDel')) $('sensDel').onclick = async () => { if (!confirm('Retirer les sens importés de ce tome ? (tes sens à toi et ta progression restent)')) return; clearSens(v); await saveVol(v); if (window.syncSoon) syncSoon(); renderVolume(v); };
   if ($('refillDict')) $('refillDict').onclick = async () => { setStatus('Recherche des sens…'); const n = await fillMeanings(v, true); setStatus(`${n} mots ont un sens.`); renderVolume(v); };
   if (M.view === 'words') renderWords(v, s);
   else if (M.view === 'review') renderReview(v);
+  else if (V2 && ['gram', 'kanji', 'bub'].includes(M.view)) renderVolQuiz(v);
   else renderRead(v);
 }
 
+// ── fichier de sens : le sens de chaque mot DANS ce manga (préparé à part), sans toucher à ta progression ──
+// format : { "format": "nihongo-sens", "v": 1, "title": "…", "words": { "約束": { "fr": "promesse", "note": "…", "name": false, "ocr": false } } }
+function applySens(v, data) {
+  if (!data || data.format !== 'nihongo-sens' || !data.words || typeof data.words !== 'object') throw new Error('ce n\'est pas un fichier de sens');
+  const by = new Map(v.words.map(w => [w.jp, w])), r = { n: 0, ign: 0, miss: 0 };
+  for (const [jp, e] of Object.entries(data.words)) {
+    const w = by.get(jp); if (!w || !e || typeof e !== 'object') { r.miss++; continue; }
+    const fr = typeof e.fr === 'string' ? e.fr.trim().slice(0, 200) : '', note = typeof e.note === 'string' ? e.note.trim().slice(0, 300) : '';
+    if (fr) { w.ctx = fr; r.n++; } else delete w.ctx;
+    if (note) w.cn = note; else delete w.cn;
+    if ((e.ocr || e.name) && !w.ign) { w.ign = true; w.ignS = 1; w.igT = v.sensT = Date.now(); r.ign++; }   // noms propres et erreurs du scan : mis de côté (↺ pour les rétablir)
+  }
+  v.sensT = Date.now(); delete v.sensOff; return r;
+}
+function clearSens(v) { const t = Date.now(); for (const w of v.words) { delete w.ctx; delete w.cn; if (w.ignS) { delete w.ign; delete w.ignS; w.igT = t; } } v.sensT = t; v.sensOff = 1; }
+function volHeadV2(v, s, rs, gs) {   // v2 : couverture, % connus, gros bouton de lecture, puis Mots · Grammaire · Kanji · Bulles
+  const img = hasImages(v), last = Math.min(v.last || 0, v.pages.length - 1), ok = gs.filter(id => gpMastery(id) === 3).length, seen = gs.filter(id => gpMastery(id) >= 0).length;
+  const seg = [['words', 'Mots'], ['gram', 'Grammaire'], ['kanji', 'Kanji'], ['bub', 'Bulles']];
+  return `<div class="vt-top"><button class="rbtn" id="back" title="Bibliothèque">‹</button><button class="rbtn" id="volRename" title="Renommer ce tome">✏️</button></div>
+    <div class="vt-hero"><div class="h-cover vt-cover" id="vtCover">漫</div><div class="vt-info"><h2 id="volTitle" title="Renommer">${esc(v.title)}</h2>
+      <div class="vt-cov"><b>${s.cov} %</b> des mots connus</div><div class="h-bar"><div style="width:${s.cov}%"></div></div>
+      <small>${s.to90 ? `encore ${s.to90} mots pour lire à 90 %` : 'objectif 90 % atteint 🎉'}</small>
+      ${rs.pages ? `<small>📖 ${rs.pages} / ${v.pages.length} pages lues · ${fmt1(rs.mpp)} mot${rs.mpp >= 2 ? 's' : ''} touché${rs.mpp >= 2 ? 's' : ''} par page${cpmText(rs)}</small>` : ''}
+      ${gs.length ? `<small class="gram-cov">📗 Grammaire : <b>${ok} / ${gs.length}</b> maîtrisées${seen > ok ? ` · ${seen - ok} en cours` : ''} <button class="small-btn" id="volGram">voir</button></small>` : ''}</div></div>
+    <div class="row vt-cta">${chip(`📖 Lire${img && v.last ? ` · page ${last + 1}` : ''}`, M.view === 'read', 'm:read', 'vt-read')}${chip('🃏 Réviser', M.view === 'review', 'm:review', 'vt-rev')}</div>
+    <div class="row seg">${seg.map(([k, l]) => chip(l, M.view === k, 'm:' + k)).join('')}</div>`;
+}
 function renderWords(v, s) {
   const f = M.filter;
   const list = v.words.filter(w => { const st = wordState(w); return f === 'all' ? st !== 'ign' : f === 'learn' ? (st === 'new' || st === 'learn') : st === f; });
@@ -16916,6 +17462,7 @@ function renderWords(v, s) {
         ${st === 'done' ? `<button class="ib" data-unk="${i}" title="À revoir">↺</button>` : `<button class="ib ok" data-kn="${i}" title="Je connais">✓</button>`}
         ${st === 'ign' ? `<button class="ib" data-unig="${i}" title="Rétablir">↺</button>` : `<button class="ib ko" data-ig="${i}" title="Ignorer">✕</button>`}</div>
       ${open ? `<div class="wmore"><div class="crop-slot" id="wcrop"></div>${ex ? `<div class="word-ex kh">${hlExample(ex)}${v.pages.length > 1 ? ` <span class="pgn">p.${ex.p + 1}</span>` : ''}</div>` : ''}
+        ${w.ctx ? `<div class="wdict wctx">✨ <b>Dans ce manga :</b> ${esc(w.ctx)}${w.cn ? `<br><small>💡 ${esc(w.cn)}</small>` : ''}</div>` : ''}
         ${w.d ? `<div class="wdict">📚 ${esc(w.d)}</div>` : ''}
         <input class="word-fr" data-fr="${i}" value="${esc(w.fr)}" placeholder="${w.d ? 'ton sens à toi (facultatif)' : 'sens (depuis Yomitan ou ta tête)'}"></div>` : ''}</div>`;
   }).join('');
@@ -16926,8 +17473,8 @@ function renderWords(v, s) {
   const after = fn => b => b.onclick = e => { e.stopPropagation(); fn(+b.dataset[Object.keys(b.dataset)[0]]); renderVolume(v); };
   wl.querySelectorAll('[data-kn]').forEach(after(i => srsMark(mKey(v.words[i]), true)));
   wl.querySelectorAll('[data-unk]').forEach(after(i => srsMark(mKey(v.words[i]), false)));
-  wl.querySelectorAll('[data-ig]').forEach(after(i => { v.words[i].ign = true; saveVol(v); }));
-  wl.querySelectorAll('[data-unig]').forEach(after(i => { delete v.words[i].ign; saveVol(v); }));
+  wl.querySelectorAll('[data-ig]').forEach(after(i => { v.words[i].ign = true; v.words[i].igT = Date.now(); saveVol(v); }));
+  wl.querySelectorAll('[data-unig]').forEach(after(i => { delete v.words[i].ign; delete v.words[i].ignS; v.words[i].igT = Date.now(); saveVol(v); }));
 }
 
 function mangaSource(v, mode) {
@@ -17023,7 +17570,7 @@ function renderPage(v) {
     return `<div class="bub${b.v ? ' vert' : ''}" data-b="${bi}" style="left:${x1 / pg.w * 100}%;top:${y1 / pg.h * 100}%;width:${(x2 - x1) / pg.w * 100}%;height:${(y2 - y1) / pg.h * 100}%;font-size:max(9px,${fs}cqw)">${esc(blockText(b))}</div>`;
   }).join('') : '';
   if (M.lp !== v.id + ':' + p) { M.lp = v.id + ':' + p; M.looked = new Set(); }
-  readMark(v.id, p);
+  readMark(v.id, p); readTime(v, p);
   $('mBody').innerHTML = `
     <div class="reader-nav"><button class="btn ghost" id="pPrev" ${p === 0 ? 'disabled' : ''}>‹</button><button class="pjump" id="pJump" title="Aller à une page">page <b>${p + 1}</b> / ${n} ▾</button><button class="btn ghost" id="pNext" ${p >= n - 1 ? 'disabled' : ''}>›</button></div>
     <div class="pjump-row hidden" id="pJumpRow"><input type="range" id="pRange" min="1" max="${n}" value="${p + 1}"><input type="number" class="type-input" id="pNum" min="1" max="${n}" value="${p + 1}" inputmode="numeric"><button class="small-btn ok" id="pGo">Aller</button></div>
@@ -17127,13 +17674,41 @@ function exitFull() { if (typeof M !== 'undefined') M.full = false; document.bod
 // ── Mesure de la lecture : pages lues et mots touchés, par tome et par appareil (synchronisé) ──
 let RSTATS = load('nihongo_reading', {});   // { volId: { appareil: { pg: [pages lues], lk: mots touchés } } }
 const rdev = () => (typeof SYNC !== 'undefined' && SYNC.device) || 'ici';
+
+// v2 : la grammaire, les kanji et les bulles d'un tome se travaillent directement dans sa page
+function srcWith(tab, val) {   // une source de quiz avec d'autres réglages, sans toucher aux tiens
+  const saved = JSON.stringify(S);
+  try { S.tab = tab; S[tab] = Object.assign({}, S[tab], val); return getSource(); }
+  finally { const o = JSON.parse(saved); for (const k of Object.keys(S)) if (!(k in o)) delete S[k]; Object.assign(S, o); }
+}
+function renderVolQuiz(v) {
+  const id = String(v.id), body = $('mBody');
+  body.innerHTML = `<div class="tip" style="margin-bottom:.7rem">${M.view === 'gram' ? 'Les formes de grammaire de ce tome, sur ses vraies bulles, des plus fréquentes aux plus rares.' : M.view === 'kanji' ? 'Les kanji de ce tome, du plus fréquent au plus rare.' : 'Les bulles de ce tome que tu as gardées pour les réviser (dans le lecteur : touche une bulle → « Réviser cette bulle »).'}</div><div id="vqZone"></div>`;
+  let src;
+  if (M.view === 'gram') src = mgramSource({ vol: id });
+  else if (M.view === 'kanji') src = srcWith('kanji', { set: 'manga', vol: id, lvl: 'all', dir: 'toFr' });
+  else { src = bubbleSource(); src.items = src.items.filter(x => x.v === v); src.pool = src.items; }
+  startQuiz(src, { target: $('vqZone'), game: src && src.game || 'normal', keepOrder: !!(src && src.ordered) });
+}
+// Vitesse de lecture : temps passé sur une page avant de passer à la suivante (pauses de plus de 8 min ignorées)
+function readTime(v, p) {
+  const now = Date.now(), t = M.rt;
+  if (t && t.id === v.id && t.p === p) return;
+  if (t && t.id === v.id && p === t.p + 1) {
+    const dt = now - t.t, ch = v.pages[t.p].blocks.reduce((n, b) => n + blockText(b).replace(/[\s、。，．！？!?…‥ー・「」『』（）()〜～]/g, '').length, 0);
+    if (dt > 4000 && dt < 8 * 60e3 && ch >= 5) { const e = readEntry(v.id); e.ms = (e.ms || 0) + dt; e.ch = (e.ch || 0) + ch; store('nihongo_reading', RSTATS); }
+  }
+  M.rt = { id: v.id, p, t: now };
+}
+const cpmText = r => r.ms >= 60e3 ? ` · <b>${Math.round(r.ch / (r.ms / 60e3))}</b> caractères/min` : '';
 function readEntry(id) { const v = RSTATS[id] || (RSTATS[id] = {}); return v[rdev()] || (v[rdev()] = { pg: [], lk: 0 }); }
 function readMark(id, p) { const e = readEntry(id); if (!e.pg.includes(p)) { e.pg.push(p); store('nihongo_reading', RSTATS); if (window.syncSoon) syncSoon(); } }
 function readLook(id) { readEntry(id).lk++; store('nihongo_reading', RSTATS); }
 function readStats(id) {
   const all = Object.values(RSTATS[id] || {}), pages = new Set(), lk = all.reduce((a, e) => a + (e.lk || 0), 0);
   all.forEach(e => (e.pg || []).forEach(p => pages.add(p)));
-  return { pages: pages.size, lk, mpp: pages.size ? lk / pages.size : 0 };
+  const ms = all.reduce((a, e) => a + (e.ms || 0), 0), ch = all.reduce((a, e) => a + (e.ch || 0), 0);
+  return { pages: pages.size, lk, mpp: pages.size ? lk / pages.size : 0, ms, ch };
 }
 function mergeReading(r) {
   let ch = false;
@@ -17141,6 +17716,7 @@ function mergeReading(r) {
     const x = r[id][dev], l = (RSTATS[id] || (RSTATS[id] = {}))[dev] || (RSTATS[id][dev] = { pg: [], lk: 0 });
     for (const p of x.pg || []) if (!l.pg.includes(p)) { l.pg.push(p); ch = true; }
     if ((x.lk || 0) > l.lk) { l.lk = x.lk; ch = true; }
+    if ((x.ms || 0) > (l.ms || 0)) { l.ms = x.ms; l.ch = x.ch || 0; ch = true; }
   }
   if (ch) store('nihongo_reading', RSTATS); return ch;
 }
@@ -17205,6 +17781,7 @@ function wordPop(v, p, bi, ti, anchor) {
       ${w && t[0] !== w.jp ? `<div class="wp-form">dans la bulle : <span class="jp">${esc(t[0])}</span></div>` : ''}
       <div class="wp-fr">${m ? esc(m.split(/[;；]/).slice(0, 3).join(' ;')) : w ? `<span class="muted">${looking ? 'recherche…' : DICTS.length ? 'pas trouvé dans ton dictionnaire (le dictionnaire anglais est plus complet)' : 'pas de sens (importe un dictionnaire)'}</span>` : `<span class="muted">${looking ? 'recherche…' : 'petit mot de grammaire : il se comprend avec le reste de la phrase (touche les mots voisins ou « Toute la bulle »)'}</span>`}</div>
       ${!w && m ? '<div class="wp-form">mot courant, hors de ta liste à apprendre</div>' : ''}
+      ${w && w.cn && !w.fr ? `<div class="wp-form">💡 ${esc(w.cn)}</div>` : ''}
       ${KDIC.size ? (() => { const ks = [...new Set((w ? w.jp : t[0]).split(''))].filter(ch => /[一-鿿]/.test(ch) && (KDIC.has(ch) || DATA.kanji.some(x => x.jp === ch))); return ks.length ? `<div class="wp-kanji">${ks.map(ch => { const k = DATA.kanji.find(x => x.jp === ch), e = KDIC.get(ch); return `<span><b class="jp">${esc(ch)}</b> ${esc(k ? k.fr : e.m.split(', ').slice(0, 2).join(', '))}</span>`; }).join('')}</div>` : ''; })() : ''}
       <div id="wpGram"></div>
       <div class="wp-btns">${w ? (st === 'done' ? `<span class="state done">connu</span><button class="small-btn" data-wp="unk">↺ À revoir</button>`
@@ -17274,6 +17851,7 @@ let syncTimer = null, syncRunning = null, remoteTree = null, syncMsg = '', syncS
 function setSyncState(state, msg) {
   syncState = state;
   const b = $('btnSync'); if (b) b.dataset.state = state;
+  document.body.dataset.sync = state;   // v2 : point d'état sur l'onglet Moi
   if (msg) syncMsg = msg;
   const st = $('syncStatus'); if (st) { st.textContent = syncMsg; st.className = 'status' + (state === 'err' ? ' err' : ''); }
 }
@@ -17336,18 +17914,26 @@ function mergeSRSInto(remote) {
   }
   return changed;
 }
-const volSig = v => hashStr(JSON.stringify([v.ana || 1, v.title, v.words.map(w => [w.fr || '', w.ign ? 1 : 0]), v.last || 0, v.bg || null, v.cloud || null]));
+const volSig = v => hashStr(JSON.stringify([v.ana || 1, v.title, v.words.map(w => [w.fr || '', w.ign ? 1 : 0]), v.last || 0, v.bg || null, v.cloud || null, v.sensT || 0]));
 function volForCloud(v) { const c = Object.assign({}, v); delete c.hasImg; c.words = v.words.map(w => { const x = Object.assign({}, w); delete x.d; return x; }); return c; }
 function mergeVolInto(l, r) {
   let changed = false; const rw = new Map(r.words.map(w => [w.jp, w]));
   for (const w of l.words) {
     const x = rw.get(w.jp); if (!x) continue;
     if (!w.fr && x.fr) { w.fr = x.fr; changed = true; }
-    if (x.ign && !w.ign) { w.ign = true; changed = true; }
+    const xt = x.igT || 0, wt = w.igT || 0;
+    if (xt > wt) { if (!!x.ign !== !!w.ign) changed = true; if (x.ign) { w.ign = true; if (x.ignS) w.ignS = 1; else delete w.ignS; } else { delete w.ign; delete w.ignS; } w.igT = xt; }
+    else if (!xt && !wt && x.ign && !w.ign) { w.ign = true; changed = true; }
+  }
+  if ((r.sensT || 0) > (l.sensT || 0)) {   // sens importés plus récents sur l'autre appareil
+    for (const w of l.words) { const x = rw.get(w.jp); if (!x) continue;
+      if (x.ctx) w.ctx = x.ctx; else delete w.ctx; if (x.cn) w.cn = x.cn; else delete w.cn;
+    }
+    l.sensT = r.sensT; if (r.sensOff) l.sensOff = 1; else delete l.sensOff; changed = true;
   }
   if ((r.ana || 1) > (l.ana || 1)) {
     const old = new Map(l.words.map(w => [w.jp, w]));
-    l.words = r.words.map(w => { const o = old.get(w.jp), x = Object.assign({}, w); if (o) { if (o.d) x.d = o.d; if (o.fr && !x.fr) x.fr = o.fr; if (o.ign) x.ign = true; } return x; });
+    l.words = r.words.map(w => { const o = old.get(w.jp), x = Object.assign({}, w); if (o) { if (o.d) x.d = o.d; if (o.fr && !x.fr) x.fr = o.fr; if (o.ign) x.ign = true; if (o.ctx && !x.ctx) x.ctx = o.ctx; if (o.cn && !x.cn) x.cn = o.cn; if (o.ignS && x.ign) x.ignS = 1; } return x; });
     r.pages.forEach((p, i) => { if (l.pages[i]) l.pages[i].blocks.forEach((b, j) => { const x = p.blocks[j]; if (!x) return; if (x.t) b.t = x.t; if (x.g) b.g = x.g; else delete b.g; }); });
     l.gram = r.gram; l.ana = r.ana; l._meanings = true; MK = null; changed = true;
   }
@@ -17576,16 +18162,17 @@ function openProgress() {
   ];
   let tot = { 3: 0, 1: 0, 2: 0, 0: 0 }, due = 0;
   for (const k in SRS) { const m = mastery(k); if (m >= 0) tot[m]++; if (isDue(k)) due++; }
-  let h = `<div class="stats"><div class="stat"><b class="c-green">${tot[3]}</b><span>Maîtrisés</span></div><div class="stat"><b style="color:var(--cyan)">${tot[2] + tot[1]}</b><span>En cours</span></div>
+  let h = V2 ? `<div class="h-date"><div><div class="h-eyebrow">// Progression & réglages</div><h2>Moi</h2></div></div>` : '';
+  h += `<div class="stats"><div class="stat"><b class="c-green">${tot[3]}</b><span>Maîtrisés</span></div><div class="stat"><b style="color:var(--cyan)">${tot[2] + tot[1]}</b><span>En cours</span></div>
     <div class="stat"><b class="c-red">${tot[0]}</b><span>À revoir</span></div><div class="stat"><b class="c-gold">${due}</b><span>À réviser maintenant</span></div></div>
     ${(() => { const d = dailyKeys(), n = d.due.length + d.fresh.length + d.lesson.length + d.lot.length; return n ? `<button class="btn full" id="pDaily" style="margin:.2rem 0 .8rem">▶ Révision du jour (${n})</button>` : ''; })()}
-    ${evolutionHTML()}
+    ${evolutionHTML()}${V2 ? meSettingsHTML() : ''}
     <div class="legend"><span><i style="background:var(--surface);border:1px solid var(--border)"></i>Jamais vu</span><span><i style="background:var(--red)"></i>À revoir</span><span><i style="background:var(--gold)"></i>En cours</span><span><i style="background:var(--cyan)"></i>Bon</span><span><i style="background:var(--green)"></i>Maîtrisé</span></div>`;
   if (LIB.length) {
     h += `<div class="sec-title">漫画 Mes mangas</div>`;
     LIB.forEach(v => { const s = volStats(v); h += `<div class="vol"><div class="vol-info"><div class="vol-title">${esc(v.title)}</div><div class="vol-stats">${s.cov} % des mots du tome connus · ${s.to90 ? `encore <b>${s.to90}</b> mots pour lire à 90 %` : 'prêt à lire 🎉'} · ${s.learn} en révision${(() => { const gs = Object.keys(v.gram || {}).filter(id => GPI[id]); return gs.length ? ` · 📗 grammaire ${gs.filter(id => gpMastery(id) === 3).length}/${gs.length}${(() => { const c = gs.filter(id => { const m = gpMastery(id); return m >= 0 && m < 3; }).length; return c ? ` (+${c} en cours)` : ''; })()}` : ''; })()}</div><div class="minibar"><div style="width:${s.cov}%"></div></div></div></div>`; });
     const rd = LIB.map(v => ({ v, r: readStats(v.id) })).filter(x => x.r.pages >= 3).sort((a, b) => a.v.date - b.v.date);
-    if (rd.length) h += `<div class="sec-title">📖 Ta lecture</div><div class="tip">Mots touchés par page : plus c'est bas, plus tu lis sans aide.${rd.map(x => `<div class="read-row"><span>${esc(x.v.title)}</span><span>${x.r.pages} p. · <b>${fmt1(x.r.mpp)}</b> / page</span></div>`).join('')}${rd.length > 1 ? `<div class="read-trend">${rd.map(x => fmt1(x.r.mpp)).join(' → ')}</div>` : ''}</div>`;
+    if (rd.length) h += `<div class="sec-title">📖 Ta lecture</div><div class="tip">Mots touchés par page : plus c'est bas, plus tu lis sans aide. Vitesse : caractères japonais lus par minute (un lecteur japonais lit un manga à environ 400 à 600).${rd.map(x => `<div class="read-row"><span>${esc(x.v.title)}</span><span>${x.r.pages} p. · <b>${fmt1(x.r.mpp)}</b> / page${x.r.ms >= 60e3 ? ` · ${Math.round(x.r.ch / (x.r.ms / 60e3))} car./min` : ''}</span></div>`).join('')}${rd.length > 1 ? `<div class="read-trend">${rd.map(x => fmt1(x.r.mpp)).join(' → ')}</div>` : ''}</div>`;
     const nb = bubbleList().length; if (nb) h += `<div class="tip">💬 ${nb} bulle${nb > 1 ? 's' : ''} en révision (onglet 文 Phrases → 💬 Mes bulles).</div>`;
   }
   for (const [name, data, keyFn, disp, wide] of sets) {
@@ -17599,6 +18186,7 @@ function openProgress() {
     <input type="file" id="pFile" accept=".json" hidden>
     <button class="btn ko full" id="pReset" style="margin-top:.6rem">🗑 Tout effacer</button>`;
   $('progressContent').innerHTML = h;
+  if (V2) { const t = document.querySelector('#progressScreen .vol-head h2'); if (t) t.textContent = 'Moi'; wireMeSettings(); }
   $('progressScreen').classList.add('show'); $('progressScreen').scrollTop = 0;
   if ($('pDaily')) $('pDaily').onclick = () => $('btnDaily').click();
   $('pExport').onclick = () => {
@@ -17652,6 +18240,27 @@ function evolutionHTML() {
       <div class="evo-h" style="margin-top:.7rem"><b>${now.r}</b> révisions aujourd'hui <span>${week} sur 7 jours · ${active} jour${active > 1 ? 's' : ''} actif${active > 1 ? 's' : ''}</span></div>
       <svg viewBox="0 0 ${W} 46" class="evo-svg bars" role="img" aria-label="Révisions par jour"><line x1="${P}" x2="${W - P}" y1="45" y2="45" class="ax"/>${bars}</svg>
       ${now.mw ? `<div class="evo-h" style="margin-top:.7rem"><b>${now.mw}</b> mots de tes mangas connus <span>${now.mw - ago.mw >= 0 ? '+' : ''}${now.mw - ago.mw} en 7 jours</span></div>` : ''}</div>`;
+}
+
+// v2 : réglages regroupés dans « Moi »
+function meSettingsHTML() {
+  const cap = S.dailyMax == null ? DAILY_MAX_DEF : +S.dailyMax, fv = focusVol();
+  return `<div class="l-sec">Réglages</div><div class="me-set">
+    <div class="me-row"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.25 4.25 0 0 1-.5 9.5z"/></svg><span>Synchronisation<br><small class="me-st${syncOn() && syncState === 'ok' ? ' ok' : syncState === 'err' ? ' err' : ''}">${syncOn() ? esc(syncMsg || 'activée') : 'désactivée : progression sur cet appareil seulement'}</small></span><button class="small-btn" id="meSync">${syncOn() ? 'Ouvrir' : 'Activer'}</button></div>
+    <div class="me-row"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Dictionnaires<br><small>${DICTS.length ? DICTS.map(d => esc(d.title.replace(/\s*\[.*$/, ''))).join(' + ') : 'aucun : les mots n\'ont pas encore de sens'}</small></span><button class="small-btn" id="meDict">Gérer</button></div>
+    <div class="me-row"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Prononciation audio</span><button class="small-btn${S.audio ? ' ok' : ''}" id="meAudio">${S.audio ? 'activée' : 'désactivée'}</button></div>
+    <div class="me-row me-wrap"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Révisions par jour</span>${[[50, '50'], [100, '100'], [200, '200'], [0, '∞']].map(([n, l]) => `<button class="chip sub${cap === n ? ' active' : ''}" data-memax="${n}">${l}</button>`).join('')}</div>
+    ${LIB.length ? `<div class="me-row"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg><span>Série du moment</span><select class="h-sel" id="meFocus" style="width:auto;max-width:55%;margin:0"><option value="all">Tous mes tomes</option>${LIB.map(x => `<option value="${x.id}"${fv && fv.id === x.id ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select></div>` : ''}
+    ${LIB.some(hasImages) ? '<div class="me-row"><svg class="me-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-4.5-4.5L6 19.5"/></svg><span>Fond de la bibliothèque</span><button class="small-btn" id="meBg">Choisir</button></div>' : ''}
+  </div>`;
+}
+function wireMeSettings() {
+  if ($('meSync')) $('meSync').onclick = () => openSync();
+  if ($('meAudio')) $('meAudio').onclick = () => { S.audio = !S.audio; saveSettings(); $('btnAudio').classList.toggle('on', S.audio); if (S.audio) speak('こんにちは'); openProgress(); navMark(true); };
+  document.querySelectorAll('[data-memax]').forEach(b => b.onclick = () => { S.dailyMax = +b.dataset.memax; delete S.dailyMore; saveSettings(); updateDueBadge(); openProgress(); navMark(true); });
+  if ($('meFocus')) $('meFocus').onchange = e => { setFocus(e.target.value); updateDueBadge(); };
+  if ($('meBg')) $('meBg').onclick = () => openLibBgPicker();
+  if ($('meDict')) $('meDict').onclick = () => { M.vol = null; goTab('manga'); const d = $('libAddBox'); if (d) { d.open = true; setTimeout(() => { const t = $('dictBtn'); (t || d).scrollIntoView({ block: 'center' }); }, 50); } };
 }
 function closeProgress() { $('progressScreen').classList.remove('show'); render(); updateDueBadge(); }
 $('btnProgress').onclick = openProgress;
